@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { ContactDetail } from "@/components/site/contact-detail"
 import { EditorPane } from "@/components/site/editor-pane"
 import { AUTHOR, JsonLd, absoluteUrl } from "@/components/site/json-ld"
 import { LangSwitch } from "@/components/site/lang-switch"
@@ -29,35 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-/** `key: value` with the value as a link, or a placeholder while unknown. */
-function Detail({
-  name,
-  href,
-  text,
-  placeholder,
-}: {
-  name: string
-  href: string | null
-  text: string | null
-  placeholder: string
-}) {
-  return (
-    <div>
-      <span className="text-syntax-number">{name}</span>:{" "}
-      {href && text ? (
-        <a
-          href={href}
-          className="text-accent underline underline-offset-5 hover:text-accent-hover"
-        >
-          {text}
-        </a>
-      ) : (
-        <span className="text-syntax-type">{placeholder}</span>
-      )}
-    </div>
-  )
-}
-
 export default async function Contact({ params }: Props) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
@@ -77,19 +49,19 @@ export default async function Contact({ params }: Props) {
           <ProseTitle>{t.contact}</ProseTitle>
           <ProseP>{t.contactIntro}</ProseP>
           <div className="text-[16px] leading-[2.2] break-words">
-            <Detail
+            <ContactDetail
               name="email"
               href={email && `mailto:${email}`}
               text={email}
               placeholder="[your email]"
             />
-            <Detail
+            <ContactDetail
               name="github"
               href={github}
               text={github && displayUrl(github)}
               placeholder="github.com/[profile]"
             />
-            <Detail
+            <ContactDetail
               name="linkedin"
               href={linkedin}
               text={linkedin && displayUrl(linkedin)}
