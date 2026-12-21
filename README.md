@@ -48,6 +48,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm start` | serve the production build |
 | `pnpm mock:api` | mock API only |
 | `pnpm lint` | ESLint |
+| `pnpm test` | unit and component tests (Vitest, happy-dom) |
+| `pnpm test:watch` | the same, re-run on change |
 
 ## Project layout
 

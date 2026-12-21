@@ -16,10 +16,11 @@ Package manager is pnpm.
 - `pnpm dev:mock` — starts the MSW-backed mock API on :8081 (`MOCK_API_PORT`) and runs `next dev` against it, with MyAnimeList mocked too. Use this when no backend is running.
 - `pnpm build:mock` — `next build` against the mock API (the build prerenders blog pages, so it needs an API).
 - `pnpm mock:api` — mock API alone.
+- `pnpm test` — Vitest, once; `pnpm test:watch` while working; one file: `pnpm test lib/i18n.test.ts`.
 - `pnpm lint` — ESLint (flat config, `eslint-config-next`).
 - Type check: `pnpm exec tsc --noEmit`.
 
-There is no test suite.
+**Tests** sit next to the file they cover. `*.test.ts` is logic and runs in Node; `*.test.tsx` renders components with React Testing Library in happy-dom. API client tests run against `mocks/handlers.mjs` through `msw/node`. Async server components cannot be rendered in Vitest: keep logic out of them and test that. Test behaviour (URLs, links, filters, states), not styling.
 
 ## Architecture
 
