@@ -144,6 +144,14 @@ const below = (lang: Locale) => {
         lang={lang}
         no={projectsNo}
         tag="FeaturedProjects"
+        props={
+          <>
+            {" "}
+            <Tok n>limit</Tok>={"{"}
+            <Tok n>3</Tok>
+            {"}"}
+          </>
+        }
         heading="Selected projects"
         rows={projects}
         moreHref="/projects"
@@ -161,8 +169,7 @@ const below = (lang: Locale) => {
         <div className="flex gap-5 px-2">
           <LineNo n={footerNo + 1} />
           <span className="text-secondary">
-            email <Tok t>[your email]</Tok> | github <Tok t>[your profile]</Tok> |{" "}
-            <Tok t>resume.pdf</Tok>
+            email <Tok t>[your email]</Tok> | github <Tok t>[your profile]</Tok>
           </span>
         </div>
         <div className="flex gap-5 px-2">
