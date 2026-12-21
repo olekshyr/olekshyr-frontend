@@ -29,7 +29,6 @@ There is no test suite.
 - `lib/api.ts` — server-only client for the separate Spring API ([olekshyr-dev-api](https://github.com/olekshyr/olekshyr-dev-api)). Sends the key header and `Accept-Language`; functions use `"use cache"` + `cacheLife("minutes")` + `cacheTag(POSTS_TAG)`. Post bodies come back as sanitized HTML; `lib/post-body.ts` adds h2 ids/outline.
 - `lib/mal.ts` — server-only MyAnimeList v2 client for `/life/anime` (`MAL_CLIENT_ID`, `MAL_USERNAME`, overridable `MAL_API_URL`), cache tag `ANIME_TAG`.
 - `lib/projects.ts`, `lib/resume.ts`, `lib/profile.ts` — static content, no API. `null`/empty values render as bracketed placeholders.
-- `app/api/contact/route.ts` — the contact form posts here; it validates and forwards to the API's `/api/v1/contact` server-side.
 
 **API contracts not yet implemented by the backend** are specified in `docs/api-requirements-*.md`, and `mocks/handlers.mjs` implements them exactly. Change the doc first, then the mock, then the client. Fields added by those docs are optional in `lib/api.ts` types, and missing endpoints degrade gracefully (e.g. `getTags` returns `[]` on 404).
 

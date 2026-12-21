@@ -40,14 +40,6 @@ const en = {
   contact: "Contact",
   contactIntro:
     "Work, a question about a post, or just hello. I usually answer within a few days.",
-  contactFormHint: "or send it from here, it goes straight to my inbox",
-  replyHint: "(so I can reply)",
-  sendRequest: "send request",
-  sending: "sending",
-  noTracking: "no tracking, no newsletter",
-  waiting: "waiting for a request",
-  fillForm: "fill in the form and press send",
-  noResponse: "no response",
   notFoundText:
     "This page doesn't exist, or it moved. Slugs don't change after a post is published, so an old link should still work. If it doesn't, tell me.",
   didYouMean: "did you mean",
@@ -114,14 +106,6 @@ const uk: Dictionary = {
   contact: "Контакти",
   contactIntro:
     "Робота, питання про допис або просто привіт. Зазвичай відповідаю протягом кількох днів.",
-  contactFormHint: "або надішліть звідси, лист потрапить просто до моєї скриньки",
-  replyHint: "(щоб я міг відповісти)",
-  sendRequest: "надіслати запит",
-  sending: "надсилання",
-  noTracking: "без трекінгу, без розсилок",
-  waiting: "очікую на запит",
-  fillForm: "заповніть форму й натисніть кнопку",
-  noResponse: "немає відповіді",
   notFoundText:
     "Цієї сторінки не існує або її перенесено. Слаги не змінюються після публікації допису, тож старе посилання має працювати. Якщо ні, напишіть мені.",
   didYouMean: "можливо, ви шукали",
@@ -186,14 +170,6 @@ const ja: Dictionary = {
   contact: "連絡先",
   contactIntro:
     "仕事の相談、記事への質問、あるいはただの挨拶でも。通常は数日以内に返信します。",
-  contactFormHint: "ここから送ることもできます。私の受信箱に直接届きます",
-  replyHint: "(返信のため)",
-  sendRequest: "リクエストを送信",
-  sending: "送信中",
-  noTracking: "トラッキングなし、ニュースレターなし",
-  waiting: "リクエスト待ち",
-  fillForm: "フォームに入力して送信を押してください",
-  noResponse: "応答なし",
   notFoundText:
     "このページは存在しないか、移動しました。記事の公開後にスラッグは変わらないので、古いリンクもそのまま使えるはずです。使えない場合は教えてください。",
   didYouMean: "もしかして",

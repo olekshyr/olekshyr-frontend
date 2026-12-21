@@ -291,21 +291,4 @@ export const handlers = [
       )
     })
   ),
-
-  // docs/api-requirements-contact.md
-  http.post(
-    "*/api/v1/contact",
-    keyed(async ({ request }) => {
-      const body = await request.json().catch(() => null)
-      const details = []
-      if (!/^[^\s@]+@[^\s@]+$/.test(body?.email ?? ""))
-        details.push({ field: "email", message: "needs a valid address" })
-      if (!String(body?.message ?? "").trim())
-        details.push({ field: "message", message: "cannot be empty" })
-      if (details.length > 0)
-        return error(400, "VALIDATION_FAILED", "Invalid message", request, details)
-      console.log(`mock contact message from ${body.email}`)
-      return new HttpResponse(null, { status: 202 })
-    })
-  ),
 ]

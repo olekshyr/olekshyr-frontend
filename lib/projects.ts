@@ -55,9 +55,9 @@ export const PROJECTS: Project[] = [
       ja: "Next.js のフロントエンドの裏に Spring の API。公開しながら作っているこのサイト。",
     },
     what: {
-      en: "A personal site styled as a code editor: a blog in English, Ukrainian and Japanese, project pages, a resume and a contact form. The blog is served by a Spring Boot API; everything else is static content in the Next.js app.",
-      uk: "Особистий сайт у вигляді редактора коду: блог англійською, українською та японською, сторінки проєктів, резюме й форма зворотного зв'язку. Блог обслуговує Spring Boot API, а все інше є статичним вмістом у застосунку Next.js.",
-      ja: "コードエディタ風の個人サイトです。英語・ウクライナ語・日本語のブログ、プロジェクトのページ、履歴書、連絡フォームがあります。ブログは Spring Boot の API が配信し、それ以外は Next.js アプリ内の静的コンテンツです。",
+      en: "A personal site styled as a code editor: a blog in English, Ukrainian and Japanese, project pages and a resume. The blog is served by a Spring Boot API; everything else is static content in the Next.js app.",
+      uk: "Особистий сайт у вигляді редактора коду: блог англійською, українською та японською, сторінки проєктів і резюме. Блог обслуговує Spring Boot API, а все інше є статичним вмістом у застосунку Next.js.",
+      ja: "コードエディタ風の個人サイトです。英語・ウクライナ語・日本語のブログ、プロジェクトのページ、履歴書があります。ブログは Spring Boot の API が配信し、それ以外は Next.js アプリ内の静的コンテンツです。",
     },
     built: {
       en: [

@@ -1,20 +1,15 @@
 import type { ReactNode } from "react"
 
-import { cn } from "@/lib/utils"
-
 import { TabBar } from "./tab-bar"
 
 /** A second editor group: its own tab, a body and an optional caption row. */
 export function SplitPane({
   fileName,
   caption,
-  plain = false,
   children,
 }: {
   fileName: string
   caption?: string
-  /** text output instead of centred media: no raised background */
-  plain?: boolean
   children: ReactNode
 }) {
   return (
@@ -27,12 +22,7 @@ export function SplitPane({
           split
         </span>
       </TabBar>
-      <div
-        className={cn(
-          "flex flex-1 p-4 sm:p-8",
-          plain ? "flex-col" : "items-start justify-center bg-raised"
-        )}
-      >
+      <div className="flex flex-1 items-start justify-center bg-raised p-4 sm:p-8">
         {children}
       </div>
       {caption && (

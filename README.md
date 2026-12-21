@@ -1,6 +1,6 @@
 # olekshyr-frontend
 
-The frontend of [olekshyr.dev](https://olekshyr.dev): a personal site with a blog, projects, resume, an anime/manga list and a contact form, styled as a code editor. Available in English, Ukrainian and Japanese.
+The frontend of [olekshyr.dev](https://olekshyr.dev): a personal site with a blog, projects, resume and an anime/manga list, styled as a code editor. Available in English, Ukrainian and Japanese.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4 and shadcn/ui (Radix).
 
@@ -22,7 +22,7 @@ pnpm dev:mock
 
 ### With the backend
 
-The blog and contact form need the [olekshyr.dev API](https://github.com/olekshyr/olekshyr-dev-api) (Spring). Copy `.env.example` to `.env.local` and fill it in:
+The blog needs the [olekshyr.dev API](https://github.com/olekshyr/olekshyr-dev-api) (Spring). Copy `.env.example` to `.env.local` and fill it in:
 
 | Variable | Purpose |
 | --- | --- |
@@ -52,7 +52,6 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project layout
 
 - `app/[lang]/` — every page, one per locale. `proxy.ts` serves English without a URL prefix (`/blog`) and the other locales prefixed (`/uk/blog`, `/ja/blog`).
-- `app/api/contact/` — the contact form endpoint, which forwards messages to the API.
 - `components/site/` — site components; `components/ui/` — shadcn primitives.
 - `lib/` — API and MyAnimeList clients, i18n and UI strings, static content (projects, resume, profile).
 - `mocks/` — the mock API.
