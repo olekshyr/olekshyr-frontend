@@ -34,8 +34,10 @@ const titles = async (locale: "en" | "ja") =>
   (await getAnimeList(locale))!.map((entry) => entry.title)
 
 it("merges every page of both lists, newest update first", async () => {
-  // the mock serves two entries per page
-  expect(await titles("en")).toEqual([
+  // the mock serves 25 entries per page
+  const all = await titles("en")
+  expect(all).toHaveLength(67)
+  expect(all.slice(0, 7)).toEqual([
     "Smoking Behind the Supermarket with You",
     "Hajime no Ippo",
     "Frieren: Beyond Journey's End",
@@ -53,6 +55,12 @@ it("leaves planned titles out", async () => {
 it("uses the Japanese title, or the original where there is none", async () => {
   expect(await titles("ja")).toContain("葬送のフリーレン")
   expect(await titles("ja")).toContain("Paused Show")
+})
+
+it("reads progress, with no total while it is not known", async () => {
+  const [show, manga] = (await getAnimeList("en"))!
+  expect(show).toMatchObject({ kind: "anime", seen: 7, total: 12 })
+  expect(manga).toMatchObject({ kind: "manga", seen: 40, total: null })
 })
 
 it("turns a score of 0 into no score", async () => {

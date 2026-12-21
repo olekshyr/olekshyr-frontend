@@ -29,11 +29,16 @@ type MalItem = {
     title: string
     main_picture?: { medium?: string; large?: string }
     alternative_titles?: { en?: string; ja?: string }
+    /** 0: not known. Episodes for anime, chapters for manga */
+    num_episodes?: number
+    num_chapters?: number
   }
   list_status: {
     status: MalStatus
     /** 0: not scored */
     score: number
+    num_episodes_watched?: number
+    num_chapters_read?: number
     updated_at: string
   }
 }
@@ -61,7 +66,7 @@ async function fetchList(kind: AnimeKind): Promise<MalItem[]> {
   }
 
   const query = new URLSearchParams({
-    fields: "list_status,alternative_titles",
+    fields: `list_status,alternative_titles,${kind === "anime" ? "num_episodes" : "num_chapters"}`,
     sort: "list_updated_at",
     limit: "1000",
   })
@@ -127,6 +132,12 @@ export async function getAnimeList(
         title: titleOf(node, locale),
         status,
         score: list_status.score > 0 ? list_status.score : null,
+        seen:
+          (kind === "anime"
+            ? list_status.num_episodes_watched
+            : list_status.num_chapters_read) ?? 0,
+        total:
+          (kind === "anime" ? node.num_episodes : node.num_chapters) || null,
         cover: node.main_picture?.medium ?? null,
         url: `https://myanimelist.net/${kind}/${node.id}`,
       }

@@ -143,20 +143,24 @@ function checkInclude(request) {
   }
 }
 
-/** MyAnimeList fixtures: [title, list status, score, English title, Japanese title]. */
+/** MyAnimeList fixtures: [title, list status, score, English title, Japanese title, seen, total (0: unknown)]. */
 const MAL = {
   anime: [
-    ["Super no Ura de Yani Suu Futari", "watching", 0, "Smoking Behind the Supermarket with You", "スーパーの裏でヤニ吸うふたり"],
-    ["Sousou no Frieren", "completed", 10, "Frieren: Beyond Journey's End", "葬送のフリーレン"],
-    ["Mushishi", "completed", 9, "", "蟲師"],
-    ["Planned Show", "plan_to_watch", 0, "", ""],
-    ["Paused Show", "on_hold", 6, "", ""],
-    ["Dropped Show", "dropped", 3, "", ""],
+    ["Super no Ura de Yani Suu Futari", "watching", 0, "Smoking Behind the Supermarket with You", "スーパーの裏でヤニ吸うふたり", 7, 12],
+    ["Sousou no Frieren", "completed", 10, "Frieren: Beyond Journey's End", "葬送のフリーレン", 28, 28],
+    ["Mushishi", "completed", 9, "", "蟲師", 26, 26],
+    ["Planned Show", "plan_to_watch", 0, "", "", 0, 12],
+    ["Paused Show", "on_hold", 6, "", "", 3, 24],
+    ["Dropped Show", "dropped", 3, "", "", 2, 0],
+    // enough to fill a second page of the site's list
+    ...Array.from({ length: 60 }, (_, i) => [
+      `Filler Show ${String(i + 1).padStart(2, "0")}`, "completed", (i % 10) + 1, "", "", 12, 12,
+    ]),
   ],
   manga: [
-    ["Hajime no Ippo", "reading", 9, "", "はじめの一歩"],
-    ["Vagabond", "completed", 10, "", "バガボンド"],
-    ["Planned Manga", "plan_to_read", 0, "", ""],
+    ["Hajime no Ippo", "reading", 9, "", "はじめの一歩", 40, 0],
+    ["Vagabond", "completed", 10, "", "バガボンド", 327, 327],
+    ["Planned Manga", "plan_to_read", 0, "", "", 0, 0],
   ],
 }
 
@@ -168,17 +172,19 @@ const malList = (kind) =>
       return HttpResponse.json({ error: "not_found" }, { status: 404 })
     const url = new URL(request.url)
     const offset = Number(url.searchParams.get("offset") ?? 0)
-    // two per page, so the client's paging is exercised
-    const size = 2
-    const all = MAL[kind].map(([title, status, score, en, ja], i) => ({
+    // small pages, so the client's paging is exercised
+    const size = 25
+    const all = MAL[kind].map(([title, status, score, en, ja, seen, total], i) => ({
       node: {
         id: (kind === "anime" ? 100 : 200) + i,
         title,
         alternative_titles: { synonyms: [], en, ja },
+        [kind === "anime" ? "num_episodes" : "num_chapters"]: total,
       },
       list_status: {
         status,
         score,
+        [kind === "anime" ? "num_episodes_watched" : "num_chapters_read"]: seen,
         updated_at: new Date(Date.UTC(2026, 10, 15 - i, kind === "anime" ? 12 : 6)).toISOString(),
       },
     }))

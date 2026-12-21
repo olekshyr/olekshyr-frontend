@@ -35,7 +35,9 @@ Package manager is pnpm.
 
 **Blog list URLs.** `lib/blog-view.ts` defines one canonical URL per view: `/blog[/tag/{tag}][/sort/oldest][/page/{n}]`. Defaults are never written; `parseBlogView` returns `null` (→ 404) for non-canonical forms. Build links with `blogViewPath`.
 
-**Rendering pattern for URL-dependent pages.** Routes whose validity depends on the URL (`blog/[...view]`, `blog/[slug]`, `projects/[slug]`, the catch-all) set `export const instant = false` and `ensureStatic = "navigation"` so they render in one piece and can return a real 404 instead of a streamed 200 shell. Cache Components requires `generateStaticParams` to return at least one entry, hence placeholder entries.
+**Anime list URLs.** `lib/anime-view.ts` does the same for `/life/anime[/kind/{kind}][/status/{status}][/sort/{sort}][/page/{n}]`, 48 per page, and also filters and sorts (`selectAnime`), because MyAnimeList is loaded whole. On both lists, filtered and sorted views are blocked in `app/robots.ts`, `noindex`, and linked with `nofollow`; a view without entries is a 404, so never link to one.
+
+**Rendering pattern for URL-dependent pages.** Routes whose validity depends on the URL (`blog/[...view]`, `life/anime/[...view]`, `blog/[slug]`, `projects/[slug]`, the catch-all) set `export const instant = false` and `ensureStatic = "navigation"` so they render in one piece and can return a real 404 instead of a streamed 200 shell. Cache Components requires `generateStaticParams` to return at least one entry, hence placeholder entries.
 
 **UI.** The site is styled as a code editor: `components/site/shell.tsx` (top bar, file explorer, status bar with breadcrumbs), with pages mapped to fake files via `components/site/site-files.ts` (explorer list) and `lib/site-paths.ts` (`fileOf`, plus `closestPath` for 404 suggestions). `components/ui/` are shadcn (new-york, Radix) primitives; `components/site/` are shared site components.
 

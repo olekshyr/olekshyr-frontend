@@ -1,27 +1,29 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 
 import { toggleVariants } from "@/components/ui/toggle-variants"
-import { cn } from "@/lib/utils"
 
-/** A toggle button in a group of filters. */
+/** A link to another view of the list, marked when it is the current one. */
 export function FilterChip({
   on,
-  onClick,
+  href,
+  rel,
   children,
 }: {
   on: boolean
-  onClick: () => void
+  href: string
+  rel: string | undefined
   children: ReactNode
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={on}
+    <Link
+      href={href}
+      rel={rel}
+      aria-current={on ? "true" : undefined}
       data-state={on ? "on" : "off"}
-      onClick={onClick}
-      className={cn(toggleVariants(), "font-mono")}
+      className={toggleVariants()}
     >
       {children}
-    </button>
+    </Link>
   )
 }
