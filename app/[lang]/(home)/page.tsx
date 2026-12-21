@@ -1,12 +1,12 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { HomeBelow } from "@/components/site/home-below"
-import { HomeFrame } from "@/components/site/home-frame"
-import { HomePhoto } from "@/components/site/home-photo"
 import { explorerFiles } from "@/components/site/site-files"
 import { hasLocale, localeAlternates } from "@/lib/i18n"
 
+import { HomeBelow } from "./_components/home-below"
+import { HomeFrame } from "./_components/home-frame"
+import { HomePhoto } from "./_components/home-photo"
 import { DESCRIPTION } from "./page.constants"
 
 export async function generateMetadata({

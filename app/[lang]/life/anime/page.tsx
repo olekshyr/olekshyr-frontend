@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { AnimeList } from "@/components/site/anime-list"
 import { Tok } from "@/components/site/code-block"
 import { EditorPane } from "@/components/site/editor-pane"
 import { LangSwitch } from "@/components/site/lang-switch"
@@ -11,6 +10,8 @@ import { explorerFiles } from "@/components/site/site-files"
 import { getDictionary } from "@/lib/dictionary"
 import { LOCALE_LABEL, hasLocale, localeAlternates } from "@/lib/i18n"
 import { getAnimeList } from "@/lib/mal"
+
+import { AnimeList } from "./_components/anime-list"
 
 type Props = PageProps<"/[lang]/life/anime">
 

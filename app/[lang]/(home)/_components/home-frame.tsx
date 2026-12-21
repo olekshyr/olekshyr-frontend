@@ -1,16 +1,16 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { Tok } from "@/components/site/code-block"
+import { CodeLine } from "@/components/site/code-line"
+import type { ExplorerItemProps } from "@/components/site/explorer-item"
+import { LangSwitch } from "@/components/site/lang-switch"
+import { LineNo } from "@/components/site/line-no"
+import { Shell } from "@/components/site/shell"
+import { TabBar } from "@/components/site/tab-bar"
 import { LOCALE_LABEL, localePath, type Locale } from "@/lib/i18n"
 
-import { Tok } from "./code-block"
-import { CodeLine } from "./code-line"
-import type { ExplorerItemProps } from "./explorer-item"
 import { COPY, SP } from "./home-frame.constants"
-import { LineNo } from "./line-no"
-import { LangSwitch } from "./lang-switch"
-import { Shell } from "./shell"
-import { TabBar } from "./tab-bar"
 
 /**
  * The home page frame: the shell plus the headline block in the page's locale.

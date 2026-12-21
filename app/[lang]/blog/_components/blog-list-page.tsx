@@ -1,6 +1,12 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { Tok } from "@/components/site/code-block"
+import { EditorPane } from "@/components/site/editor-pane"
+import { AUTHOR, JsonLd, absoluteUrl, blogPosting } from "@/components/site/json-ld"
+import { LangSwitch } from "@/components/site/lang-switch"
+import { Shell } from "@/components/site/shell"
+import { explorerFiles } from "@/components/site/site-files"
 import { getTags, listPosts } from "@/lib/api"
 import {
   PAGE_SIZE,
@@ -18,12 +24,6 @@ import {
 } from "@/lib/i18n"
 
 import { BlogList, type BlogListRow } from "./blog-list"
-import { Tok } from "./code-block"
-import { EditorPane } from "./editor-pane"
-import { AUTHOR, JsonLd, absoluteUrl, blogPosting } from "./json-ld"
-import { LangSwitch } from "./lang-switch"
-import { Shell } from "./shell"
-import { explorerFiles } from "./site-files"
 
 /**
  * Metadata of a blog list view. Each page of the plain list is its own

@@ -52,7 +52,8 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project layout
 
 - `app/[lang]/` — every page, one per locale. `proxy.ts` serves English without a URL prefix (`/blog`) and the other locales prefixed (`/uk/blog`, `/ja/blog`).
-- `components/site/` — site components; `components/ui/` — shadcn primitives.
+- `_components/` next to a page — components only that page uses.
+- `components/site/` — components shared by several pages; `components/ui/` — shadcn primitives.
 - `lib/` — API and MyAnimeList clients, i18n and UI strings, static content (projects, resume, profile).
 - `mocks/` — the mock API.
 - `docs/` — API requirements the backend does not implement yet. The mock implements them exactly.

@@ -20,7 +20,7 @@ export function CodeLine({
   return (
     <div className="flex items-baseline gap-6">
       <LineNo n={n} />
-      <div className={cn("min-w-0", className)}>{children}</div>
+      <div className={cn("min-w-0 flex-1", className)}>{children}</div>
     </div>
   )
 }

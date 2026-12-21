@@ -1,14 +1,11 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Fragment, type ReactNode } from "react"
 
+import { CodeLine } from "@/components/site/code-line"
 import { EditorPane } from "@/components/site/editor-pane"
-import { Frontmatter } from "@/components/site/frontmatter"
 import { AUTHOR, JsonLd, absoluteUrl } from "@/components/site/json-ld"
 import { LangSwitch } from "@/components/site/lang-switch"
-import { LineNo } from "@/components/site/line-no"
 import {
   ProseHeading,
   ProseP,
@@ -31,9 +28,11 @@ import {
   PROJECTS,
   getProject,
   projectNeighbours,
-  type ProjectPreview,
 } from "@/lib/projects"
 import { cn } from "@/lib/utils"
+
+import { Frontmatter } from "./_components/frontmatter"
+import { ProjectPreviewPane } from "./_components/project-preview-pane"
 
 type Props = PageProps<"/[lang]/projects/[slug]">
 
@@ -59,16 +58,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: project.about[lang],
     alternates: localeAlternates(lang, `/projects/${slug}`),
   }
-}
-
-/** One block of the document with the line number it starts on. */
-function Numbered({ n, children }: { n: number; children: ReactNode }) {
-  return (
-    <div className="flex items-baseline gap-6">
-      <LineNo n={n} />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
-  )
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -148,31 +137,31 @@ export default async function ProjectPage({ params }: Props) {
             fileName={project.preview.file}
             caption={project.preview.file}
           >
-            <Preview preview={project.preview} />
+            <ProjectPreviewPane preview={project.preview} />
           </SplitPane>
         }
       >
         <article className="flex flex-col gap-4.5">
           <Frontmatter entries={entries} />
-          <Numbered n={++line}>
+          <CodeLine n={++line}>
             <ProseTitle>{project.slug}</ProseTitle>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseP className="max-w-160">{project.about[lang]}</ProseP>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseHeading className="mt-0">{t.whatItDoes}</ProseHeading>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseP className="max-w-160">
               {project.what?.[lang] ??
                 "[A short description of what this project does appears here.]"}
             </ProseP>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseHeading className="mt-0">{t.howBuilt}</ProseHeading>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ul className="m-0 flex max-w-160 list-none flex-col gap-1.5 p-0 font-sans text-body-lg text-secondary">
               {built.map((item) => (
                 <li key={item}>
@@ -186,22 +175,22 @@ export default async function ProjectPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseHeading className="mt-0">{t.learned}</ProseHeading>
-          </Numbered>
-          <Numbered n={++line}>
+          </CodeLine>
+          <CodeLine n={++line}>
             <ProseP className="max-w-160">
               {project.learned?.[lang] ??
                 "[A few honest lines about what went well and what you would change.]"}
             </ProseP>
-          </Numbered>
+          </CodeLine>
           {posts.length > 0 && (
             <>
-              <Numbered n={++line}>
+              <CodeLine n={++line}>
                 <ProseHeading className="mt-0">{t.relatedPosts}</ProseHeading>
-              </Numbered>
-              <Numbered n={++line}>
+              </CodeLine>
+              <CodeLine n={++line}>
                 <div className="flex max-w-160 flex-col border-t border-frame">
                   {posts.map((post) => (
                     <Link
@@ -224,7 +213,7 @@ export default async function ProjectPage({ params }: Props) {
                     </Link>
                   ))}
                 </div>
-              </Numbered>
+              </CodeLine>
             </>
           )}
           <nav className="mt-8 ml-13 flex max-w-175 flex-wrap justify-between gap-4 border-t border-line pt-5 text-label">
@@ -260,60 +249,5 @@ export default async function ProjectPage({ params }: Props) {
         />
       </EditorPane>
     </Shell>
-  )
-}
-
-/** The split pane's content: a screenshot, its placeholder, or a diagram. */
-function Preview({ preview }: { preview: ProjectPreview }) {
-  if (preview.kind === "shot") {
-    return preview.src ? (
-      <Image
-        src={preview.src}
-        alt={preview.caption}
-        width={1600}
-        height={1000}
-        sizes="(min-width: 1024px) 30vw, 100vw"
-        className="block h-auto w-full border border-frame"
-      />
-    ) : (
-      <div className="flex aspect-16/10 w-full items-center justify-center border border-control bg-selected p-6 text-center text-label text-muted">
-        {preview.caption}
-      </div>
-    )
-  }
-
-  const box = "w-full border bg-selected px-4.5 py-3.5 text-center"
-  return (
-    <div
-      role="img"
-      aria-label={preview.nodes.map((node) => node.label).join(" -> ")}
-      className="flex w-full flex-col items-center text-label"
-    >
-      {preview.nodes.map((node, i) => (
-        <Fragment key={node.label}>
-          <div
-            className={cn(
-              box,
-              node.accent ? "border-accent text-accent" : "border-control"
-            )}
-          >
-            {node.label}
-          </div>
-          {i < preview.nodes.length - 1 && (
-            <div className="text-center leading-[1.6] text-syntax-comment">
-              <span className="relative">
-                |
-                {node.note && (
-                  <span className="absolute left-full ml-2 whitespace-nowrap">
-                    {node.note}
-                  </span>
-                )}
-              </span>
-              <br />v
-            </div>
-          )}
-        </Fragment>
-      ))}
-    </div>
   )
 }

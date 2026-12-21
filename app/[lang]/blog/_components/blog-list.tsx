@@ -1,13 +1,12 @@
 import Link from "next/link"
 
+import { ListRow } from "@/components/site/list-row"
+import { Pagination } from "@/components/site/pagination"
 import { buttonVariants } from "@/components/ui/button"
 import { toggleVariants } from "@/components/ui/toggle-variants"
 import { blogViewPath, type BlogView } from "@/lib/blog-view"
 import { localePath, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-
-import { ListRow } from "./list-row"
-import { Pagination } from "./pagination"
 
 export type BlogListRow = {
   slug: string

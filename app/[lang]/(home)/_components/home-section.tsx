@@ -1,11 +1,10 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { Tok } from "@/components/site/code-block"
+import { LineNo } from "@/components/site/line-no"
+import { ListRow, type PostRowProps, type ProjectRowProps } from "@/components/site/list-row"
 import { localePath, type Locale } from "@/lib/i18n"
-
-import { Tok } from "./code-block"
-import { LineNo } from "./line-no"
-import { ListRow, type PostRowProps, type ProjectRowProps } from "./list-row"
 
 /** A row before the section numbers its lines. */
 export type HomeRow = Omit<PostRowProps, "no"> | Omit<ProjectRowProps, "no">

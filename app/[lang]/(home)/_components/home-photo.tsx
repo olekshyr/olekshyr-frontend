@@ -1,6 +1,6 @@
 import Image from "next/image"
 
-import { SplitPane } from "./split-pane"
+import { SplitPane } from "@/components/site/split-pane"
 
 /** The split pane of the home page. */
 export function HomePhoto() {

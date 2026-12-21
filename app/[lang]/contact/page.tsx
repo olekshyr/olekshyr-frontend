@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { ContactDetail } from "@/components/site/contact-detail"
 import { EditorPane } from "@/components/site/editor-pane"
 import { AUTHOR, JsonLd, absoluteUrl } from "@/components/site/json-ld"
 import { LangSwitch } from "@/components/site/lang-switch"
@@ -16,6 +15,8 @@ import {
   localeAlternates,
 } from "@/lib/i18n"
 import { PROFILE, displayUrl } from "@/lib/profile"
+
+import { ContactDetail } from "./_components/contact-detail"
 
 type Props = PageProps<"/[lang]/contact">
 

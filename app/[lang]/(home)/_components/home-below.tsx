@@ -1,10 +1,10 @@
+import { Tok } from "@/components/site/code-block"
+import { LineNo } from "@/components/site/line-no"
 import type { Locale } from "@/lib/i18n"
 import { PROJECTS } from "@/lib/projects"
 
-import { Tok } from "./code-block"
 import { POSTS } from "./home-below.constants"
 import { HomeSection, sectionLines, type HomeRow } from "./home-section"
-import { LineNo } from "./line-no"
 
 /** The first three projects. */
 const featuredProjects = (lang: Locale): HomeRow[] =>
