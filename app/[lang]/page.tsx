@@ -72,6 +72,7 @@ function Section({
   no: number
   tag: string
   props?: ReactNode
+  /** what screen readers hear in place of the tag */
   heading: string
   rows: Row[]
   moreHref: string
@@ -79,17 +80,16 @@ function Section({
 }) {
   return (
     <section className="mt-14 flex flex-col gap-3.5">
-      <div className="flex gap-5 px-2 text-code">
+      <h2 className="relative m-0 flex gap-5 px-2 text-code font-normal">
         <LineNo n={no} />
-        <span>
+        {/* absolute: `relative` above keeps it from stretching the page */}
+        <span className="sr-only">{heading}</span>
+        <span aria-hidden="true">
           <Tok c>&lt;</Tok>
           <Tok t>{tag}</Tok>
           {props}
           <Tok c> /&gt;</Tok>
         </span>
-      </div>
-      <h2 className="m-0 ml-14 text-[30px] leading-[1.2] font-bold tracking-[-0.01em]">
-        {heading}
       </h2>
       <div className="flex flex-col border-t border-frame">
         {rows.map((row, i) => (
