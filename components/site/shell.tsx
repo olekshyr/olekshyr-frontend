@@ -62,12 +62,11 @@ export function Shell({
           branch={status.branch}
           locale={status.locale}
           labels={{
-            files: t.files,
+            menu: t.menu,
             close: t.close,
             explorer: "explorer",
             language: t.language,
             theme: t.theme,
-            changeLanguage: t.changeLanguage,
           }}
           files={items}
           langSwitch={langSwitch}

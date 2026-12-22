@@ -1,17 +1,16 @@
 "use client"
 
 import { Dialog } from "radix-ui"
-import { useRef, useState, type MouseEvent, type ReactNode } from "react"
+import { useState, type MouseEvent, type ReactNode } from "react"
 
 import { BAR, MENU_BUTTON } from "./files-menu.constants"
 
 export type FilesMenuLabels = {
-  files: string
+  menu: string
   close: string
   explorer: string
   language: string
   theme: string
-  changeLanguage: string
 }
 
 /**
@@ -36,13 +35,6 @@ export function FilesMenu({
   themeSwitch: ReactNode
 }) {
   const [open, setOpen] = useState(false)
-  const language = useRef<HTMLDivElement>(null)
-  const toLanguage = useRef(false)
-
-  const show = (next: boolean) => {
-    toLanguage.current = false
-    setOpen(next)
-  }
 
   // the menu can outlive a navigation, so following a link closes it
   const closeOnLink = (event: MouseEvent) => {
@@ -56,34 +48,17 @@ export function FilesMenu({
   )
 
   return (
-    <Dialog.Root open={open} onOpenChange={show}>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       <div className={BAR}>
         <Dialog.Trigger className={`${MENU_BUTTON} border-frame text-foreground`}>
-          {labels.files}
+          {labels.menu}
         </Dialog.Trigger>
         {brand}
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          aria-label={`${locale}. ${labels.changeLanguage}`}
-          onClick={() => {
-            toLanguage.current = true
-            setOpen(true)
-          }}
-          className={`${MENU_BUTTON} min-w-14 border-accent bg-accent font-bold text-on-accent`}
-        >
-          {locale}
-        </button>
       </div>
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
           onClick={closeOnLink}
-          onOpenAutoFocus={(event) => {
-            if (!toLanguage.current) return
-            event.preventDefault()
-            language.current?.querySelector<HTMLElement>("[aria-current]")?.focus()
-          }}
           className="fixed inset-0 z-50 flex h-dvh flex-col bg-background text-label text-foreground"
         >
           <div className={BAR}>
@@ -93,7 +68,6 @@ export function FilesMenu({
               {labels.close}
             </Dialog.Close>
             {brand}
-            <span className="min-w-14" />
           </div>
           <nav
             aria-label="Files"
@@ -104,11 +78,15 @@ export function FilesMenu({
             </Dialog.Title>
             {files}
           </nav>
-          <div className="flex flex-none flex-col gap-2.5 border-t border-line px-5 py-4 text-caption text-muted">
-            <div>{labels.language}</div>
-            <div ref={language}>{langSwitch}</div>
-            <div>{labels.theme}</div>
-            {themeSwitch}
+          <div className="flex flex-none flex-col gap-2 border-t border-line px-5 pt-3 pb-4 text-caption text-muted">
+            <div className="flex items-center">
+              <span className="w-22 flex-none">{labels.language}</span>
+              {langSwitch}
+            </div>
+            <div className="flex items-center">
+              <span className="w-22 flex-none">{labels.theme}</span>
+              {themeSwitch}
+            </div>
           </div>
           <div className="flex min-h-8 flex-none items-center justify-between bg-accent px-4 text-[12px] font-medium text-on-accent">
             <span>{branch}</span>

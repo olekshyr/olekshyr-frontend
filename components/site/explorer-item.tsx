@@ -25,7 +25,7 @@ export function ExplorerItem({
       href={href}
       aria-current={current ? "true" : undefined}
       className={cn(
-        "flex min-h-10 items-center border-l-2 border-transparent pr-6 text-label no-underline hover:bg-hover max-lg:min-h-12 max-lg:flex-none max-lg:text-code",
+        "flex min-h-10 items-center border-l-2 border-transparent pr-6 text-label no-underline hover:bg-hover max-lg:min-h-11 max-lg:flex-none max-lg:text-code",
         level === 1 ? "pl-11 max-lg:pl-10" : "pl-6 max-lg:pl-5",
         dir ? "text-secondary" : "text-foreground",
         current && "border-accent bg-selected text-accent hover:bg-selected"
