@@ -74,17 +74,14 @@ export const JOBS: Job[] = [
       en: [
         "Calendar feature of dental practice software for a US client.",
         "First to migrate a module from Backbone to React, with business logic in ES6 classes.",
-        "Promoted to middle after nine months.",
       ],
       uk: [
         "Робив календар у системі для стоматологічних клінік, клієнт зі США.",
         "Першим переписав модуль з Backbone на React, а бізнес-логіку виніс у класи ES6.",
-        "За дев'ять місяців виріс до мідла.",
       ],
       ja: [
         "米国クライアント向け歯科医院ソフトウェアのカレンダー機能。",
         "Backbone から React へのモジュール移行を最初に実施。業務ロジックは ES6 クラスに。",
-        "9 か月でミドルに昇格。",
       ],
     },
     stack: ["React", "Backbone", "Vue"],
