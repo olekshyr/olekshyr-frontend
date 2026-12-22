@@ -11,7 +11,7 @@ type Row = {
 }
 
 /**
- * Types in the code lines before `overlay`, once per visit. The text itself is
+ * Types in the code lines before `overlay`, once per page load. The text itself is
  * never touched: covers in the page background lie over each row of it and
  * slide away behind a caret. So it is laid out, painted and readable from the
  * start, and only `transform` and `opacity` are animated.
@@ -27,15 +27,9 @@ export function playIntro(
   const hero = overlay.previousElementSibling
   if (!hero || !overlay.animate) return
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
-  try {
-    if (sessionStorage.getItem(timing.key)) return
-    sessionStorage.setItem(timing.key, "1")
-  } catch {
-    // without storage it would play on every load
-    return
-  }
+  if (timing.flag in window) return
+  Object.assign(window, { [timing.flag]: true })
 
-  const total = timing.typeMs + timing.tailMs
   let animations: Animation[] = []
 
   const clear = () => {
@@ -93,6 +87,9 @@ export function playIntro(
       })),
       timing
     )
+
+    const typed = Math.max(0, ...plan.flatMap((line) => line.times))
+    const total = typed + 5 * timing.blinkMs + timing.fadeMs
 
     // a line is one row, or more where it wraps
     const rows: Row[] = []
@@ -157,12 +154,8 @@ export function playIntro(
       const rect = number.getBoundingClientRect()
       if (!rect.width) return // phones have no line numbers
       const { start, times } = plan[l]
-      animate(number, [{ opacity: 0 }, { opacity: 1 }], {
-        delay: start,
-        duration: 140,
-        easing: "ease-out",
-      })
-      // the number of the line being typed is lit, like an editor's current line
+      // the numbers are there from the start, as they are below the hero; the one
+      // of the line being typed is lit, like an editor's current line
       const lit = number.cloneNode(true) as HTMLElement
       lit.style.color = "var(--ol-accent)"
       add(lit, {
@@ -206,21 +199,21 @@ export function playIntro(
       ],
       { duration: total }
     )
-    // solid while typing, then two blinks and a fade, as shares of the tail
-    const blink = [
-      [0.15, 1], [0.21, 0], [0.32, 0], [0.38, 1],
-      [0.53, 1], [0.59, 0], [0.7, 0], [0.76, 1],
-      [0.8, 1], [1, 0],
-    ]
+    // solid while typing, then on, off, on, off, on and a fade
+    const blink = [1, 0, 1, 0, 1].flatMap((opacity, i) => [
+      { at: typed + i * timing.blinkMs + (i && 80), opacity },
+      { at: typed + (i + 1) * timing.blinkMs, opacity },
+    ])
     animate(
       caret,
       [
         { offset: 0, opacity: 1 },
-        ...blink.map(([share, opacity]) => ({
-          offset: (timing.typeMs + share * timing.tailMs) / total,
+        ...blink.map(({ at, opacity }) => ({
+          offset: at / total,
           opacity,
           easing: "ease-in-out",
         })),
+        { offset: 1, opacity: 0 },
       ],
       { duration: total }
     ).onfinish = finish

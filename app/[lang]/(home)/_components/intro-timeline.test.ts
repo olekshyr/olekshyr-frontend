@@ -15,14 +15,13 @@ const gapAfter = (line: number, char: number) =>
   plan[line].times[char + 1] - plan[line].times[char]
 
 describe("introTimeline", () => {
-  it("times every character, in order, and ends on time", () => {
+  it("times every character, in order", () => {
     expect(plan.map((line) => line.times.length)).toEqual(
       LINES.map((line) => line.text.length)
     )
     const all = plan.flatMap((line) => [line.start, ...line.times])
     expect(all).toEqual([...all].sort((a, b) => a - b))
     expect(all[0]).toBe(0)
-    expect(all.at(-1)).toBeCloseTo(INTRO.typeMs)
   })
 
   it("does not type at a uniform speed", () => {
@@ -37,7 +36,9 @@ describe("introTimeline", () => {
     const letter = gapAfter(1, 3)
     expect(sentence).toBeGreaterThan(comma)
     expect(comma).toBeGreaterThan(letter * 2)
-    expect(plan[1].start - plan[0].times.at(-1)!).toBeGreaterThan(letter * 2)
+    expect(plan[1].start - plan[0].times.at(-1)!).toBeGreaterThan(
+      gapAfter(0, 3) * 2
+    )
   })
 
   it("pauses after Japanese punctuation, which has no space after it", () => {
@@ -45,6 +46,13 @@ describe("introTimeline", () => {
     const [{ times }] = introTimeline([{ text, headline: true }], INTRO)
     const at = text.indexOf("。")
     expect(times[at + 1] - times[at]).toBeGreaterThan((times[2] - times[1]) * 2)
+  })
+
+  it("types the headline at a speed a person could", () => {
+    const { start, times } = plan[1]
+    const average = (times.at(-1)! - start) / times.length
+    expect(average).toBeGreaterThan(30)
+    expect(average).toBeLessThan(120)
   })
 
   it("inserts indentation at once", () => {

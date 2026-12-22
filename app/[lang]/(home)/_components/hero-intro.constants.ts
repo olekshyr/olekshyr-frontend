@@ -1,22 +1,25 @@
 /**
- * The rhythm of the typing intro. Only the ratio between the weights matters:
- * a plain character of code weighs 1, and everything is scaled to `typeMs`.
+ * The rhythm of the typing intro, in ms. The headline is typed the way a person
+ * types; the code around it goes faster, as with an editor completing it.
  */
 export const INTRO = {
-  /** session storage key: the intro has played in this visit */
-  key: "intro",
-  /** from the first character to the last */
-  typeMs: 920,
-  /** the caret after the last character: two blinks and a fade */
-  tailMs: 620,
+  /** set on `window` once the intro has played: a refresh plays it again */
+  flag: "introPlayed",
+  /** an average character of the headline */
+  headlineMs: 38,
+  /** a character of code */
+  codeMs: 10,
+  /** pauses, on top of the character before them */
+  linePause: 80,
+  headlinePause: 160,
+  sentencePause: 220,
+  clausePause: 90,
+  /** the caret after the last character: this long on, then off, twice */
+  blinkMs: 530,
+  /** the caret at the very end */
+  fadeMs: 500,
   /** the longest wait for the web font before typing in the fallback */
   fontWaitMs: 500,
-  /** a character of the headline, typed slower than code */
-  headline: 2.2,
-  /** pauses, on top of the character before them */
-  linePause: 12,
-  sentencePause: 26,
-  clausePause: 10,
 }
 
 export type IntroTiming = typeof INTRO
