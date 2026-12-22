@@ -25,6 +25,7 @@
   --ol-accent: #86d26b;
   --ol-accent-hover: #b4ec9e;
   --ol-on-accent: #0b1a07;
+  --ol-selection: #2b4225;
   --ol-syntax-string: #e6c27a;
   --ol-syntax-type: #7db7e8;
   --ol-syntax-number: #e59b7a;
@@ -126,6 +127,7 @@
   --ol-accent: #1c7610;
   --ol-accent-hover: #135a0a;
   --ol-on-accent: #ffffff;
+  --ol-selection: #c4dcbc;
   --ol-syntax-string: #9a5b00;
   --ol-syntax-type: #0b62c4;
   --ol-syntax-number: #b83a0a;
@@ -162,6 +164,7 @@
   --color-control: var(--ol-control-border);
   --color-gutter: var(--ol-gutter);
   --color-focus-ring: var(--ol-focus-ring);
+  --color-pick: color-mix(in srgb, var(--ol-accent) 10%, transparent);
   --color-syntax-keyword: var(--ol-syntax-keyword);
   --color-syntax-string: var(--ol-syntax-string);
   --color-syntax-type: var(--ol-syntax-type);
@@ -259,6 +262,18 @@
     outline: 2px solid var(--ol-focus-ring);
     outline-offset: 2px;
   }
+
+  /* like in an editor: only the background changes, the text keeps its colours */
+  ::selection {
+    background: var(--ol-selection);
+  }
+
+  /* on a solid accent (also a pressed toggle) the two colours swap */
+  :is(.text-on-accent, [data-state="on"])::selection,
+  :is(.text-on-accent, [data-state="on"]) ::selection {
+    background: var(--ol-on-accent);
+    color: var(--ol-accent);
+  }
 }
 
 @keyframes ol-blink {
@@ -279,6 +294,32 @@
 @media (prefers-reduced-motion: reduce) {
   .cursor {
     animation: none;
+  }
+}
+
+/*
+  A block cursor over a letter, which shows through in the page's colour. It is
+  solid at first and blinks after a pause.
+*/
+@utility cursor-block {
+  animation: ol-block 1.1s steps(1) 0.3s infinite backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    background: var(--ol-accent);
+    color: var(--ol-bg);
+    animation: none;
+  }
+}
+
+@keyframes ol-block {
+  0%,
+  100% {
+    background: var(--ol-accent);
+    color: var(--ol-bg);
+  }
+  50% {
+    background: transparent;
+    color: inherit;
   }
 }
 

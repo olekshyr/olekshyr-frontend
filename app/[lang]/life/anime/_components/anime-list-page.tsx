@@ -65,7 +65,11 @@ export async function AnimeListPage({
       status={{ branch: "main", type: "markdown", locale: LOCALE_LABEL[lang] }}
       langSwitch={<LangSwitch lang={lang} path={animeViewPath(view)} />}
     >
-      <EditorPane tab="anime.md" className="flex flex-col gap-5">
+      <EditorPane
+        lang={lang}
+        path={animeViewPath(view)}
+        className="flex flex-col gap-5"
+      >
         <ProseTitle>{t.anime}</ProseTitle>
         <div className="text-label">
           <Tok c>{`// ${t.animeSource}`}</Tok>

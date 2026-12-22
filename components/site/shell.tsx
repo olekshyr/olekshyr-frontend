@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils"
 
 import { ExplorerItem, type ExplorerItemProps } from "./explorer-item"
 import { FilesMenu } from "./files-menu"
+import { MENU_BUTTON } from "./files-menu.constants"
+import { SearchIcon } from "./search-icon"
+import { StartButton } from "./start/start-button"
 import { ThemeSwitch } from "./theme-switch"
 
 export type ShellStatus = {
@@ -69,6 +72,14 @@ export function Shell({
             theme: t.theme,
           }}
           files={items}
+          search={
+            <StartButton
+              lang={lang}
+              className={`${MENU_BUTTON} border-frame text-foreground`}
+            >
+              {t.search}
+            </StartButton>
+          }
           langSwitch={langSwitch}
           themeSwitch={<ThemeSwitch />}
         />
@@ -77,11 +88,17 @@ export function Shell({
         <div>
           <span className="text-accent">olekshyr</span>.dev
         </div>
-        {error ? (
-          <div className="text-syntax-number">{error}</div>
-        ) : (
-          <div>{path}</div>
-        )}
+        <StartButton
+          lang={lang}
+          label={t.searchTitle}
+          className={cn(
+            "flex min-h-9 min-w-0 cursor-pointer items-center gap-2.5 px-4 hover:bg-hover",
+            error ? "text-syntax-number" : "hover:text-foreground"
+          )}
+        >
+          <SearchIcon className="size-3.75 flex-none" />
+          <span className="min-w-0 truncate">{error ?? path}</span>
+        </StartButton>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <ThemeSwitch />
           {langSwitch}

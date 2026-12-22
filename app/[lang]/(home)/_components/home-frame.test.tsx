@@ -1,11 +1,15 @@
 import { render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { LOCALES } from "@/lib/i18n"
 
 import { HomeBelow } from "./home-below"
 import { HomeFrame } from "./home-frame"
 import type { HomeRow } from "./home-section"
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
+}))
 
 const POSTS: HomeRow[] = [1, 2, 3].map((n) => ({
   href: `/blog/post-${n}`,

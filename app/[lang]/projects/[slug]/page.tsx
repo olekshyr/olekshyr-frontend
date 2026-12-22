@@ -130,8 +130,8 @@ export default async function ProjectPage({ params }: Props) {
       langSwitch={<LangSwitch lang={lang} path={`/projects/${slug}`} />}
     >
       <EditorPane
-        tab={`${slug}.md`}
-        inactiveTabs={["index.tsx"]}
+        lang={lang}
+        path={`/projects/${slug}`}
         aside={
           <SplitPane
             fileName={project.preview.file}

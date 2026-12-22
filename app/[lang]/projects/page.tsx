@@ -73,7 +73,7 @@ export default async function Projects({ params }: Props) {
       status={{ branch: "main", type: "tsx", locale: LOCALE_LABEL[lang] }}
       langSwitch={<LangSwitch lang={lang} path="/projects" />}
     >
-      <EditorPane tab="index.tsx" inactiveTabs={["home.tsx"]}>
+      <EditorPane lang={lang} path="/projects">
         <h1 className="sr-only">{t.projects}</h1>
         <div className="flex max-w-240 flex-col text-code-hero leading-[1.9]">
           <Line n={1}>

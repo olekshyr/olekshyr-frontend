@@ -103,10 +103,7 @@ export default async function BlogPost({ params }: Props) {
     status: { branch: "main", type: "markdown", locale: LOCALE_LABEL[lang] },
     langSwitch: <LangSwitch lang={lang} path={`/blog/${slug}`} />,
   }
-  const tabs = {
-    tab: `${slug}.md`,
-    inactiveTabs: [{ name: "index.tsx", href: localePath(lang, "/blog") }],
-  }
+  const pane = { lang, path: `/blog/${slug}` }
 
   if (result.status === "untranslated") {
     // the post exists somewhere: ask the other locales which, and for a title
@@ -123,7 +120,7 @@ export default async function BlogPost({ params }: Props) {
     }
     return (
       <Shell {...frame}>
-        <EditorPane {...tabs} className="flex flex-col gap-5">
+        <EditorPane {...pane} className="flex flex-col gap-5">
           <Prose>
             <ProseTitle>{entry.title ?? slug}</ProseTitle>
             <ProseMeta>{t.notTranslated}</ProseMeta>
@@ -154,7 +151,7 @@ export default async function BlogPost({ params }: Props) {
   return (
     <Shell {...frame}>
       <EditorPane
-        {...tabs}
+        {...pane}
         aside={<Outline label={t.outline} title={post.title} items={outline} />}
       >
         <Prose className="max-w-170">

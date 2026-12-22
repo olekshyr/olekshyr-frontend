@@ -22,6 +22,7 @@ export function FilesMenu({
   locale,
   labels,
   files,
+  search,
   langSwitch,
   themeSwitch,
 }: {
@@ -31,6 +32,8 @@ export function FilesMenu({
   labels: FilesMenuLabels
   /** the explorer's rows */
   files: ReactNode
+  /** the button beside the menu's */
+  search?: ReactNode
   langSwitch: ReactNode
   themeSwitch: ReactNode
 }) {
@@ -50,9 +53,14 @@ export function FilesMenu({
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <div className={BAR}>
-        <Dialog.Trigger className={`${MENU_BUTTON} border-frame text-foreground`}>
-          {labels.menu}
-        </Dialog.Trigger>
+        <div className="flex gap-2">
+          <Dialog.Trigger
+            className={`${MENU_BUTTON} border-frame text-foreground`}
+          >
+            {labels.menu}
+          </Dialog.Trigger>
+          {search}
+        </div>
         {brand}
       </div>
       <Dialog.Portal>

@@ -46,7 +46,7 @@ export default async function About({ params }: Props) {
       status={{ branch: "main", type: "markdown", locale: LOCALE_LABEL[lang] }}
       langSwitch={<LangSwitch lang={lang} path="/about" />}
     >
-      <EditorPane tab="about.md">
+      <EditorPane lang={lang} path="/about">
         <article className="flex max-w-170 flex-col gap-5">
           <ProseTitle>{t.about}</ProseTitle>
           {ABOUT[lang].map((paragraph) => (
