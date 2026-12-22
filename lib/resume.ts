@@ -133,9 +133,9 @@ export const SKILLS: { key: string; value: Localized }[] = [
   {
     key: "languages",
     value: {
-      en: "Ukrainian, English, Japanese (JLPT N4 level)",
-      uk: "українська, англійська, японська (рівень JLPT N4)",
-      ja: "ウクライナ語、英語、日本語(JLPT N4 程度)",
+      en: "Ukrainian, English (C1), Japanese (JLPT N4 level)",
+      uk: "українська, англійська (C1), японська (рівень JLPT N4)",
+      ja: "ウクライナ語、英語(C1)、日本語(JLPT N4 程度)",
     },
   },
 ]
