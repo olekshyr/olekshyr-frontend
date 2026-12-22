@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import { JetBrains_Mono, Noto_Sans_JP, Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 
@@ -55,7 +57,10 @@ export default async function RootLayout({
       <head>
         <ThemeScript />
       </head>
-      <body>{children}</body>
+      <body>{children}
+      <Analytics />
+      <SpeedInsights />
+      </body>
     </html>
   );
 }
