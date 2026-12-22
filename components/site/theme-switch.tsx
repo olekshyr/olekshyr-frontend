@@ -5,6 +5,8 @@ import { useEffect, useSyncExternalStore } from "react"
 import { Toggle } from "@/components/ui/toggle"
 import { THEMES, THEME_KEY, type Theme } from "@/lib/theme"
 
+import { SEGMENT, SEGMENTS } from "./segments.constants"
+
 const CHANGE = "themechange"
 const LIGHT = "(prefers-color-scheme: light)"
 
@@ -65,14 +67,14 @@ export function ThemeSwitch() {
     <div
       role="group"
       aria-label="Theme"
-      className="flex flex-wrap items-center gap-2 max-lg:w-full"
+      className={SEGMENTS}
     >
       {THEMES.map((option) => (
         <Toggle
           key={option}
           pressed={option === theme}
           onPressedChange={() => set(option)}
-          className="max-lg:min-h-12 max-lg:flex-1"
+          className={SEGMENT}
         >
           {option}
         </Toggle>

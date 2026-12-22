@@ -10,6 +10,8 @@ import {
 } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
+import { SEGMENT, SEGMENTS } from "./segments.constants"
+
 /**
  * The language switch. Each chip is a real link to the current page in that
  * locale, so every language has its own crawlable URL.
@@ -23,7 +25,7 @@ export function LangSwitch({
   path: string
 }) {
   return (
-    <nav aria-label="Language" className="flex flex-wrap items-center gap-2 max-lg:w-full">
+    <nav aria-label="Language" className={SEGMENTS}>
       {LOCALES.map((code) => (
         <Link
           key={code}
@@ -31,7 +33,7 @@ export function LangSwitch({
           hrefLang={HTML_LANG[code]}
           aria-current={code === lang ? "true" : undefined}
           data-state={code === lang ? "on" : "off"}
-          className={cn(toggleVariants(), "max-lg:min-h-12 max-lg:flex-1")}
+          className={cn(toggleVariants(), SEGMENT)}
         >
           {LOCALE_LABEL[code]}
         </Link>

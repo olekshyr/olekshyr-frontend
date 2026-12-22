@@ -11,12 +11,11 @@ beforeEach(() => {
       branch="main"
       locale="EN"
       labels={{
-        files: "files",
+        menu: "menu",
         close: "close",
         explorer: "explorer",
         language: "language",
         theme: "theme",
-        changeLanguage: "Change language",
       }}
       files={
         <a href="#about" aria-current="true">
@@ -29,30 +28,29 @@ beforeEach(() => {
   )
 })
 
-const openFiles = () =>
-  userEvent.click(screen.getByRole("button", { name: "files" }))
+const openMenu = () =>
+  userEvent.click(screen.getByRole("button", { name: "menu" }))
 
 it("opens the explorer and closes it with the button or Escape", async () => {
   expect(screen.queryByRole("dialog")).toBeNull()
-  await openFiles()
+  await openMenu()
   expect(screen.getByRole("dialog", { name: "explorer" })).toBeInTheDocument()
   await userEvent.click(screen.getByRole("button", { name: "close" }))
   expect(screen.queryByRole("dialog")).toBeNull()
 
-  await openFiles()
+  await openMenu()
   await userEvent.keyboard("{Escape}")
   expect(screen.queryByRole("dialog")).toBeNull()
 })
 
 it("closes when a file is opened", async () => {
-  await openFiles()
+  await openMenu()
   await userEvent.click(screen.getByRole("link", { name: "about.md" }))
   expect(screen.queryByRole("dialog")).toBeNull()
 })
 
-it("goes to the languages from the language button", async () => {
-  await userEvent.click(
-    screen.getByRole("button", { name: "EN. Change language" })
-  )
-  expect(screen.getByRole("link", { name: "EN" })).toHaveFocus()
+it("has the languages, and closes when one is picked", async () => {
+  await openMenu()
+  await userEvent.click(screen.getByRole("link", { name: "UA" }))
+  expect(screen.queryByRole("dialog")).toBeNull()
 })
