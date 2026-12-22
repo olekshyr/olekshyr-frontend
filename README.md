@@ -57,6 +57,21 @@ Type check: `pnpm exec next typegen && pnpm exec tsc --noEmit` (route types are 
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request: frozen install, lint, type check, tests and `pnpm build:mock`. It needs no secrets, since the build uses the mock API.
 
+## Deploying to Vercel
+
+Import the repository as a Next.js project, then set these environment variables for Production and Preview:
+
+| Variable | Value |
+| --- | --- |
+| `API_URL` | `https://api.olekshyr.dev` |
+| `PUBLIC_API_KEY` | the production API's public key |
+| `MAL_CLIENT_ID`, `MAL_USERNAME` | as in `.env.example` |
+| `ENABLE_EXPERIMENTAL_COREPACK` | `1`, so Vercel uses the pnpm version in `packageManager` |
+
+The build prerenders blog pages, so the API must be reachable with that key while Vercel builds; otherwise the deployment fails and the previous one stays live. Node.js is pinned to 24 by `engines` in `package.json`, the same version CI uses.
+
+Keep the domain on its current DNS host and add the records Vercel shows there: moving the nameservers to Vercel would end the email forwarding set up at the registrar.
+
 ## Project layout
 
 - `app/[lang]/` — every page, one per locale. `proxy.ts` serves English without a URL prefix (`/blog`) and the other locales prefixed (`/uk/blog`, `/ja/blog`).
