@@ -1,11 +1,13 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 
+import { getDictionary } from "@/lib/dictionary"
 import { localePath, type Locale } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-import { ThemeSwitch } from "./theme-switch"
 import { ExplorerItem, type ExplorerItemProps } from "./explorer-item"
+import { FilesMenu } from "./files-menu"
+import { ThemeSwitch } from "./theme-switch"
 
 export type ShellStatus = {
   branch: string
@@ -24,7 +26,7 @@ export type ShellProps = {
    * turns to the error colour and has no breadcrumbs.
    */
   error?: ReactNode
-  /** the LangSwitch, rendered at the right of the top bar */
+  /** the LangSwitch, rendered in the top bar, or in the menu below lg */
   langSwitch: ReactNode
   children: ReactNode
 }
@@ -48,9 +50,31 @@ export function Shell({
         : localePath(lang, `/${parts.slice(1, i + 1).join("/")}`),
   }))
 
+  const t = getDictionary(lang)
+  const items = files.map((file) => (
+    <ExplorerItem key={`${file.name}:${file.href}`} {...file} />
+  ))
+
   return (
     <div className="flex min-h-dvh flex-col bg-background lg:h-dvh lg:overflow-hidden text-foreground">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-4 py-3.5 text-label text-muted sm:px-8">
+      <header className="lg:hidden">
+        <FilesMenu
+          branch={status.branch}
+          locale={status.locale}
+          labels={{
+            files: t.files,
+            close: t.close,
+            explorer: "explorer",
+            language: t.language,
+            theme: t.theme,
+            changeLanguage: t.changeLanguage,
+          }}
+          files={items}
+          langSwitch={langSwitch}
+          themeSwitch={<ThemeSwitch />}
+        />
+      </header>
+      <header className="hidden flex-wrap items-center justify-between gap-4 border-b border-line px-8 py-3.5 text-label text-muted lg:flex">
         <div>
           <span className="text-accent">olekshyr</span>.dev
         </div>
@@ -67,12 +91,10 @@ export function Shell({
       <div className="flex flex-1 flex-wrap lg:min-h-0 lg:flex-nowrap">
         <nav
           aria-label="Files"
-          className="flex w-full flex-none flex-col border-b border-line py-4 text-label lg:w-explorer lg:overflow-y-auto lg:border-r lg:border-b-0"
+          className="hidden w-explorer flex-none flex-col overflow-y-auto border-r border-line py-4 text-label lg:flex"
         >
           <div className="px-6 pb-3 text-caption text-muted">explorer</div>
-          {files.map((file) => (
-            <ExplorerItem key={`${file.name}:${file.href}`} {...file} />
-          ))}
+          {items}
         </nav>
         <main className="@container flex min-w-0 flex-[1_1_640px] flex-col lg:min-h-0">
           {children}
@@ -80,7 +102,7 @@ export function Shell({
       </div>
       <footer
         className={cn(
-          "flex min-h-8 items-center justify-between gap-4 px-6 text-caption font-medium text-on-accent",
+          "flex min-h-8 items-center justify-between gap-4 px-6 text-caption font-medium text-on-accent max-lg:px-4 max-lg:text-[12px]",
           error ? "bg-syntax-number" : "bg-accent"
         )}
       >
@@ -88,46 +110,48 @@ export function Shell({
           <span className="flex-none">{status.branch}</span>
           {!error && (
             <>
-          <span aria-hidden="true" className="flex-none">
-            |
-          </span>
-          <nav aria-label="Breadcrumb" className="min-w-0 truncate">
-            <ol
-              className="m-0 flex list-none gap-2 p-0"
-              itemScope
-              itemType="https://schema.org/BreadcrumbList"
-            >
-              {crumbs.map((crumb, i) => (
-                <li
-                  key={`${i}:${crumb.label}`}
-                  className="flex gap-2"
-                  aria-current={crumb.href ? undefined : "page"}
-                  itemProp="itemListElement"
+              <span aria-hidden="true" className="flex-none max-lg:hidden">
+                |
+              </span>
+              <nav aria-label="Breadcrumb" className="min-w-0 truncate max-lg:hidden">
+                <ol
+                  className="m-0 flex list-none gap-2 p-0"
                   itemScope
-                  itemType="https://schema.org/ListItem"
+                  itemType="https://schema.org/BreadcrumbList"
                 >
-                  {i > 0 && <span aria-hidden="true">&gt;</span>}
-                  {crumb.href ? (
-                    <Link
-                      href={crumb.href}
-                      itemProp="item"
-                      className="text-on-accent underline-offset-4 outline-on-accent hover:underline"
+                  {crumbs.map((crumb, i) => (
+                    <li
+                      key={`${i}:${crumb.label}`}
+                      className="flex gap-2"
+                      aria-current={crumb.href ? undefined : "page"}
+                      itemProp="itemListElement"
+                      itemScope
+                      itemType="https://schema.org/ListItem"
                     >
-                      <span itemProp="name">{crumb.label}</span>
-                    </Link>
-                  ) : (
-                    // the current page: last in the list, named but not linked
-                    <span itemProp="name">{crumb.label}</span>
-                  )}
-                  <meta itemProp="position" content={String(i + 1)} />
-                </li>
-              ))}
-            </ol>
-          </nav>
+                      {i > 0 && <span aria-hidden="true">&gt;</span>}
+                      {crumb.href ? (
+                        <Link
+                          href={crumb.href}
+                          itemProp="item"
+                          className="text-on-accent underline-offset-4 outline-on-accent hover:underline"
+                        >
+                          <span itemProp="name">{crumb.label}</span>
+                        </Link>
+                      ) : (
+                        // the current page: last in the list, named but not linked
+                        <span itemProp="name">{crumb.label}</span>
+                      )}
+                      <meta itemProp="position" content={String(i + 1)} />
+                    </li>
+                  ))}
+                </ol>
+              </nav>
             </>
           )}
         </div>
-        <span className="flex-none">{status.type}</span>
+        <span className={cn("flex-none", !error && "max-lg:hidden")}>
+          {status.type}
+        </span>
         <span className="flex-none">UTF-8 | {status.locale}</span>
       </footer>
     </div>

@@ -1,5 +1,5 @@
 import { Tok } from "@/components/site/code-block"
-import { Gutter } from "@/components/site/line-no"
+import { Gutter } from "@/components/site/gutter"
 
 export type FrontmatterEntry = {
   key: string

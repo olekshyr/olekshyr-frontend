@@ -24,9 +24,12 @@ import {
   hasLocale,
   localeAlternates,
   localePath,
-  type Locale,
 } from "@/lib/i18n"
-import { withOutline, type OutlineItem } from "@/lib/post-body"
+import { withOutline } from "@/lib/post-body"
+
+import { Outline } from "./_components/outline"
+import { OutlineMenu } from "./_components/outline-menu"
+import { PostNav } from "./_components/post-nav"
 
 type Props = PageProps<"/[lang]/blog/[slug]">
 
@@ -100,7 +103,10 @@ export default async function BlogPost({ params }: Props) {
     status: { branch: "main", type: "markdown", locale: LOCALE_LABEL[lang] },
     langSwitch: <LangSwitch lang={lang} path={`/blog/${slug}`} />,
   }
-  const tabs = { tab: `${slug}.md`, inactiveTabs: ["index.tsx"] }
+  const tabs = {
+    tab: `${slug}.md`,
+    inactiveTabs: [{ name: "index.tsx", href: localePath(lang, "/blog") }],
+  }
 
   if (result.status === "untranslated") {
     // the post exists somewhere: ask the other locales which, and for a title
@@ -134,7 +140,7 @@ export default async function BlogPost({ params }: Props) {
                 </Button>
               ))}
             </div>
-            <PostNav lang={lang} allPosts={t.allPosts} />
+            <PostNav lang={lang} labels={t} />
           </Prose>
         </EditorPane>
       </Shell>
@@ -143,6 +149,7 @@ export default async function BlogPost({ params }: Props) {
 
   const { post } = result
   const { html, outline } = withOutline(post.body)
+  const others = post.availableLocales.filter((locale) => locale !== lang)
 
   return (
     <Shell {...frame}>
@@ -151,8 +158,11 @@ export default async function BlogPost({ params }: Props) {
         aside={<Outline label={t.outline} title={post.title} items={outline} />}
       >
         <Prose className="max-w-170">
+          <div className="text-[12px] break-words text-muted sm:hidden">
+            {frame.path}
+          </div>
           <ProseTitle id="top">{post.title}</ProseTitle>
-          <ProseMeta>
+          <ProseMeta className="max-sm:text-caption max-sm:leading-[1.7]">
             <time dateTime={post.publishedAt}>
               {post.publishedAt.slice(0, 10)}
             </time>
@@ -161,15 +171,23 @@ export default async function BlogPost({ params }: Props) {
             <span className="text-syntax-type">
               {post.tags.map((tag) => `#${tag.name}`).join(" ")}
             </span>
-            {` | ${post.availableLocales.map((l) => LOCALE_LABEL[l]).join(" ")}`}
+            <span className="max-sm:hidden">
+              {` | ${post.availableLocales.map((l) => LOCALE_LABEL[l]).join(" ")}`}
+            </span>
+            {others.length > 0 && (
+              <span className="block sm:hidden">
+                {t.alsoIn} {others.map((l) => LOCALE_LABEL[l]).join(", ")}
+              </span>
+            )}
           </ProseMeta>
+          <OutlineMenu label={t.outline} items={outline} />
           <div
             className="post-body"
             dangerouslySetInnerHTML={{ __html: html }}
           />
           <PostNav
             lang={lang}
-            allPosts={t.allPosts}
+            labels={t}
             previous={post.previous ?? undefined}
             next={post.next ?? undefined}
           />
@@ -187,67 +205,5 @@ export default async function BlogPost({ params }: Props) {
         />
       </EditorPane>
     </Shell>
-  )
-}
-
-function PostNav({
-  lang,
-  allPosts,
-  previous,
-  next,
-}: {
-  lang: Locale
-  allPosts: string
-  previous?: { slug: string; title: string }
-  next?: { slug: string; title: string }
-}) {
-  const link = "text-accent underline underline-offset-5 hover:text-accent-hover"
-  return (
-    <nav className="mt-3 flex flex-wrap justify-between gap-4 border-t border-line pt-5 text-label">
-      {previous ? (
-        <Link href={localePath(lang, `/blog/${previous.slug}`)} className={link}>
-          &lt; {previous.title}
-        </Link>
-      ) : (
-        <Link href={localePath(lang, "/blog")} className={link}>
-          &lt; {allPosts}
-        </Link>
-      )}
-      {next && (
-        <Link href={localePath(lang, `/blog/${next.slug}`)} className={link}>
-          {next.title} &gt;
-        </Link>
-      )}
-    </nav>
-  )
-}
-
-function Outline({
-  label,
-  title,
-  items,
-}: {
-  label: string
-  title: string
-  items: OutlineItem[]
-}) {
-  const item =
-    "flex min-h-9 items-center border-l-2 py-1 pl-3 no-underline hover:text-foreground"
-  return (
-    <aside className="hidden w-70 flex-none flex-col gap-1.5 border-l border-line bg-raised px-6 py-8 text-label lg:flex lg:min-h-0 lg:overflow-y-auto">
-      <div className="mb-2 text-caption text-muted">{label}</div>
-      <a href="#top" className={`${item} border-accent text-accent`}>
-        {title}
-      </a>
-      {items.map(({ id, text }) => (
-        <a
-          key={id}
-          href={`#${id}`}
-          className={`${item} border-transparent text-secondary`}
-        >
-          {text}
-        </a>
-      ))}
-    </aside>
   )
 }
