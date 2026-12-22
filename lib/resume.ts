@@ -114,32 +114,6 @@ export const JOBS: Job[] = [
     },
     stack: ["Vue", "Nuxt", "Laravel", "WordPress"],
   },
-  {
-    company: {
-      en: "Freight logistics",
-      uk: "Вантажна логістика",
-      ja: "貨物物流",
-    },
-    role: {
-      en: "sales and account manager",
-      uk: "менеджер з продажів і роботи з клієнтами",
-      ja: "営業・アカウントマネージャー",
-    },
-    from: 2016,
-    to: 2019,
-    points: {
-      en: [
-        "Container shipping from China to Ukraine, from first cold call to delivery and invoicing.",
-      ],
-      uk: [
-        "Контейнерні перевезення з Китаю в Україну: вів клієнта від першого холодного дзвінка до доставки й рахунку.",
-      ],
-      ja: [
-        "中国からウクライナへのコンテナ輸送。最初のコールドコールから納品、請求まで。",
-      ],
-    },
-    stack: [],
-  },
 ]
 
 export const SKILLS: { key: string; value: Localized }[] = [
