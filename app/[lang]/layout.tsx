@@ -4,6 +4,10 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import { JetBrains_Mono, Noto_Sans_JP, Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 
+import { StartHost } from "@/components/site/start/start-host";
+import { siteEntries } from "@/components/site/start/start-entries";
+import { startLabels } from "@/components/site/start/start-labels";
+import { getDictionary } from "@/lib/dictionary";
 import { HTML_LANG, LOCALES, SITE_URL, hasLocale } from "@/lib/i18n";
 
 import { ThemeScript } from "./_components/theme-script";
@@ -46,6 +50,7 @@ export default async function RootLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
 
   return (
     <html
@@ -58,6 +63,11 @@ export default async function RootLayout({
         <ThemeScript />
       </head>
       <body>{children}
+      <StartHost
+        lang={lang}
+        pages={siteEntries(lang)}
+        labels={{ ...startLabels(lang), title: t.searchTitle, close: t.close }}
+      />
       <Analytics />
       <SpeedInsights />
       </body>

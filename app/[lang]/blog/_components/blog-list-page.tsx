@@ -87,8 +87,8 @@ export async function BlogListPage({
       langSwitch={<LangSwitch lang={lang} path={path} />}
     >
       <EditorPane
-        tab="index.tsx"
-        inactiveTabs={["home.tsx"]}
+        lang={lang}
+        path={path}
         className="flex flex-col gap-5"
       >
         <Tok c>{"// blog/index.tsx"}</Tok>

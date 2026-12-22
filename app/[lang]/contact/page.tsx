@@ -45,7 +45,7 @@ export default async function Contact({ params }: Props) {
       status={{ branch: "main", type: "markdown", locale: LOCALE_LABEL[lang] }}
       langSwitch={<LangSwitch lang={lang} path="/contact" />}
     >
-      <EditorPane tab="contact.md">
+      <EditorPane lang={lang} path="/contact">
         <div className="flex max-w-170 flex-col gap-5">
           <ProseTitle>{t.contact}</ProseTitle>
           <ProseP>{t.contactIntro}</ProseP>

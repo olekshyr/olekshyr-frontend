@@ -84,8 +84,8 @@ export default async function Resume({ params }: Props) {
       langSwitch={<LangSwitch lang={lang} path="/resume" />}
     >
       <EditorPane
-        tab="resume.md"
-        inactiveTabs={["home.tsx"]}
+        lang={lang}
+        path="/resume"
         aside={
           <SplitPane fileName="resume.pdf" caption="resume.pdf">
             <PdfPreview />

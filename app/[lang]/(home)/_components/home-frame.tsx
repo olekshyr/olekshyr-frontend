@@ -6,8 +6,9 @@ import { CodeLine } from "@/components/site/code-line"
 import type { ExplorerItemProps } from "@/components/site/explorer-item"
 import { LangSwitch } from "@/components/site/lang-switch"
 import { LineNo } from "@/components/site/line-no"
+import { OpenTabs } from "@/components/site/open-tabs"
 import { Shell } from "@/components/site/shell"
-import { TabBar } from "@/components/site/tab-bar"
+import { getDictionary } from "@/lib/dictionary"
 import { LOCALE_LABEL, localePath, type Locale } from "@/lib/i18n"
 
 import { AuthorCard } from "./author-card"
@@ -32,6 +33,7 @@ export function HomeFrame({
   aside: ReactNode
 }) {
   const t = COPY[lang]
+  const { openFiles, closeTab, searchTitle } = getDictionary(lang)
 
   return (
     <>
@@ -44,7 +46,11 @@ export function HomeFrame({
       >
         <div className="flex flex-1 items-stretch lg:min-h-0">
           <div className="@container flex min-w-0 flex-1 flex-col lg:min-h-0">
-            <TabBar name="home.tsx" />
+            <OpenTabs
+              lang={lang}
+              path="/"
+              labels={{ openFiles, closeTab, searchTitle }}
+            />
             <div className="px-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto pt-8 pb-14 text-[19px] leading-[1.9] max-sm:pt-7 max-sm:pb-6 @xl:pt-12 @xl:pr-12 @xl:pl-10">
               <div className="relative">
                 <div className="text-code-hero max-sm:leading-[1.85]">

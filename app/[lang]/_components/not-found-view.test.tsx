@@ -8,6 +8,7 @@ const url = vi.hoisted(() => ({ path: "/", lang: "en" }))
 vi.mock("next/navigation", () => ({
   usePathname: () => url.path,
   useParams: () => ({ lang: url.lang }),
+  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
 }))
 
 const rows = () =>

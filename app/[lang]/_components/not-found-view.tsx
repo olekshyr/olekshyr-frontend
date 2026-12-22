@@ -8,6 +8,7 @@ import { getDictionary } from "@/lib/dictionary"
 import { LOCALE_LABEL, localePath, type Locale } from "@/lib/i18n"
 
 import { ClosestMatch } from "./closest-match"
+import { ForgetTab } from "./forget-tab"
 import { MissingPath } from "./missing-path"
 import { SuggestionRow } from "./suggestion-row"
 
@@ -31,7 +32,11 @@ export function NotFoundView({
     >
       {/* `metadata` is not read from a nested not-found; React hoists this */}
       <title>404 | olekshyr.dev</title>
-      <EditorPane tab={<span className="text-syntax-number">404</span>}>
+      <EditorPane
+        lang={lang}
+        lost={<span className="text-syntax-number">404</span>}
+      >
+        <ForgetTab />
         <div className="flex max-w-190 flex-col gap-6 @xl:py-6">
           <pre className="m-0 font-mono text-[16px] leading-[1.9] break-words whitespace-pre-wrap">
             <Tok c>$</Tok> open <MissingPath />
