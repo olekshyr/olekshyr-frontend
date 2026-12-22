@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: url(locale, `/blog/${post.slug}`),
       lastModified: post.publishedAt,
     })),
+    { url: url(locale, "/about") },
     { url: url(locale, "/resume") },
     { url: url(locale, "/contact") },
     { url: url(locale, "/life/anime") },

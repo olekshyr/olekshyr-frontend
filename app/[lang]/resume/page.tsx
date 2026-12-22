@@ -194,7 +194,6 @@ export default async function Resume({ params }: Props) {
             mainEntity: {
               ...AUTHOR,
               jobTitle: HEADLINE[lang],
-              ...(github ? { sameAs: [github] } : {}),
             },
           }}
         />

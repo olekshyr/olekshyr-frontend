@@ -16,6 +16,7 @@ async function existingPaths(): Promise<string[]> {
     "/",
     "/blog",
     "/projects",
+    "/about",
     "/resume",
     "/contact",
     "/life/anime",

@@ -1,5 +1,5 @@
 /**
- * Personal details shown on the resume and contact pages.
+ * Personal details shown on the resume, contact and home pages.
  * A `null` shows as a bracketed placeholder and is not a link.
  */
 export const PROFILE: {
@@ -13,11 +13,11 @@ export const PROFILE: {
   location: string | null
 } = {
   name: "Oleksandr",
-  surname: null,
-  email: null,
-  github: null,
-  linkedin: null,
-  location: null,
+  surname: "Shyrykalov",
+  email: "info@olekshyr.dev",
+  github: "https://github.com/olekshyr",
+  linkedin: "https://www.linkedin.com/in/alexshyrykalov/",
+  location: "Chișinău, Moldova",
 }
 
 /** A URL as shown in text: no scheme, no trailing slash. */

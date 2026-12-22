@@ -1,9 +1,10 @@
 import { Tok } from "@/components/site/code-block"
 import { LineNo } from "@/components/site/line-no"
 import type { Locale } from "@/lib/i18n"
+import { PROFILE, displayUrl } from "@/lib/profile"
 import { PROJECTS } from "@/lib/projects"
 
-import { POSTS } from "./home-below.constants"
+import { LINK, POSTS } from "./home-below.constants"
 import { HomeSection, sectionLines, type HomeRow } from "./home-section"
 
 /** The first three projects. */
@@ -71,7 +72,22 @@ export function HomeBelow({ lang }: { lang: Locale }) {
         <div className="flex gap-5 px-2">
           <LineNo n={footerNo + 1} />
           <span className="text-secondary">
-            email <Tok t>[your email]</Tok> | github <Tok t>[your profile]</Tok>
+            email{" "}
+            {PROFILE.email ? (
+              <a href={`mailto:${PROFILE.email}`} className={LINK}>
+                {PROFILE.email}
+              </a>
+            ) : (
+              <Tok t>[your email]</Tok>
+            )}{" "}
+            | github{" "}
+            {PROFILE.github ? (
+              <a href={PROFILE.github} className={LINK}>
+                {displayUrl(PROFILE.github)}
+              </a>
+            ) : (
+              <Tok t>[your profile]</Tok>
+            )}
           </span>
         </div>
         <div className="flex gap-5 px-2">
