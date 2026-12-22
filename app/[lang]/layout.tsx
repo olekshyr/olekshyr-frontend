@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { HTML_LANG, LOCALES, SITE_URL, hasLocale } from "@/lib/i18n";
 
-import { ThemeScript } from "@/components/site/theme-script";
+import { ThemeScript } from "./_components/theme-script";
 
 import "../globals.css";
 

@@ -64,38 +64,17 @@ export type PostResult =
 /** Tag for on-demand revalidation of everything blog-related. */
 export const POSTS_TAG = "posts"
 
-async function api(
-  path: string,
-  locale: Locale,
-  /** a JSON body turns the request into a POST */
-  body?: unknown
-): Promise<Response> {
+async function api(path: string, locale: Locale): Promise<Response> {
   const base = process.env.API_URL || "http://localhost:8080"
   const key = process.env.PUBLIC_API_KEY
   if (!key) throw new Error("PUBLIC_API_KEY must be set (see .env.example)")
   return fetch(`${base}${path}`, {
-    method: body === undefined ? "GET" : "POST",
     headers: {
       [process.env.API_KEY_HEADER ?? "X-API-Key"]: key,
       "Accept-Language": locale,
       Accept: "application/json",
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
   })
-}
-
-export type ContactMessage = { name: string; email: string; message: string }
-
-/**
- * Hands a contact form message to the API, which delivers it.
- * Specified in docs/api-requirements-contact.md.
- */
-export function sendContact(
-  message: ContactMessage,
-  locale: Locale
-): Promise<Response> {
-  return api("/api/v1/contact", locale, { ...message, locale })
 }
 
 /**

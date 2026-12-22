@@ -27,6 +27,10 @@ export type AnimeEntry = {
   status: AnimeStatus
   /** out of 10; null: not scored */
   score: number | null
+  /** episodes watched or chapters read */
+  seen: number
+  /** episodes or chapters there are; null: not known, e.g. still running */
+  total: number | null
   /** cover image URL; null draws a placeholder */
   cover: string | null
   /** the entry's page on the list service; null: the card is not a link */

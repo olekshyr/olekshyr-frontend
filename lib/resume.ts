@@ -25,7 +25,7 @@ export const RESUME_UPDATED: string | null = null
 
 export const HEADLINE: Localized = {
   en: "Frontend engineer, fullstack with Java and Spring",
-  uk: "Frontend-інженер, fullstack з Java і Spring",
+  uk: "Фронтенд-розробник, також фулстек на Java і Spring",
   ja: "フロントエンドエンジニア。Java と Spring でフルスタックも。",
 }
 
@@ -34,7 +34,7 @@ export const JOBS: Job[] = [
     company: { en: "P2H", uk: "P2H", ja: "P2H" },
     role: {
       en: "fullstack engineer",
-      uk: "fullstack-інженер",
+      uk: "фулстек-розробник",
       ja: "フルスタックエンジニア",
     },
     from: 2023,
@@ -47,10 +47,10 @@ export const JOBS: Job[] = [
         "Mentored a junior developer for three months with a written development plan.",
       ],
       uk: [
-        "Єдиний розробник застосунку сертифікатів для власників бізнесу в державних сервісах Саудівської Аравії.",
-        "Переніс тришаровий BFF на Ruby на єдиний бекенд на Java і Spring; пояснював бізнес-логіку команді міграції.",
-        "Допоміг переробити автентифікацію: від одноразового токена й сесії в Redis до даних сесії у JWT в cookie.",
-        "Три місяці менторив джуніор-розробника за письмовим планом розвитку.",
+        "Сам розробляв застосунок із сертифікатами для власників бізнесу в державних сервісах Саудівської Аравії.",
+        "Переносив BFF на Ruby з трьох шарів на один бекенд на Java і Spring, пояснював команді міграції бізнес-логіку.",
+        "Допомагав переробити автентифікацію: замість одноразового токена й сесії в Redis дані сесії тепер лежать у JWT в cookie.",
+        "Три місяці менторив джуніора за розписаним планом розвитку.",
       ],
       ja: [
         "サウジアラビアの行政サービスで、事業者向けの証明書アプリを一人で開発。",
@@ -65,7 +65,7 @@ export const JOBS: Job[] = [
     company: { en: "SoftServe", uk: "SoftServe", ja: "SoftServe" },
     role: {
       en: "junior to middle frontend",
-      uk: "frontend, від джуніора до мідла",
+      uk: "фронтенд-розробник, від джуніора до мідла",
       ja: "フロントエンド(ジュニアからミドルへ)",
     },
     from: 2021,
@@ -74,17 +74,14 @@ export const JOBS: Job[] = [
       en: [
         "Calendar feature of dental practice software for a US client.",
         "First to migrate a module from Backbone to React, with business logic in ES6 classes.",
-        "Promoted to middle after nine months.",
       ],
       uk: [
-        "Календар у програмі для стоматологічних клінік для клієнта зі США.",
-        "Першим переніс модуль із Backbone на React, з бізнес-логікою в класах ES6.",
-        "Підвищений до мідла за дев'ять місяців.",
+        "Робив календар у системі для стоматологічних клінік, клієнт зі США.",
+        "Першим переписав модуль з Backbone на React, а бізнес-логіку виніс у класи ES6.",
       ],
       ja: [
         "米国クライアント向け歯科医院ソフトウェアのカレンダー機能。",
         "Backbone から React へのモジュール移行を最初に実施。業務ロジックは ES6 クラスに。",
-        "9 か月でミドルに昇格。",
       ],
     },
     stack: ["React", "Backbone", "Vue"],
@@ -95,7 +92,7 @@ export const JOBS: Job[] = [
       uk: "Mobius Web Agency",
       ja: "Mobius Web Agency",
     },
-    role: { en: "frontend", uk: "frontend", ja: "フロントエンド" },
+    role: { en: "frontend", uk: "фронтенд-розробник", ja: "フロントエンド" },
     from: 2019,
     to: 2021,
     points: {
@@ -104,8 +101,8 @@ export const JOBS: Job[] = [
         "Sole frontend developer for six months; mentored two new hires and chose frameworks.",
       ],
       uk: [
-        "Продаж театральних квитків: адмін-панель, інтерфейс касира, бронювання на схемі залу, друк квитків.",
-        "Пів року був єдиним фронтенд-розробником; менторив двох новачків і обирав фреймворки.",
+        "Система продажу квитків у театр: адмінка, інтерфейс для касира, бронювання на схемі залу, друк квитків.",
+        "Пів року був єдиним фронтендером у команді. Менторив двох новачків і обирав фреймворки.",
       ],
       ja: [
         "劇場のチケット販売。管理画面、窓口用 UI、座席表からの予約、チケット印刷。",
@@ -113,32 +110,6 @@ export const JOBS: Job[] = [
       ],
     },
     stack: ["Vue", "Nuxt", "Laravel", "WordPress"],
-  },
-  {
-    company: {
-      en: "Freight logistics",
-      uk: "Вантажна логістика",
-      ja: "貨物物流",
-    },
-    role: {
-      en: "sales and account manager",
-      uk: "менеджер з продажу та супроводу клієнтів",
-      ja: "営業・アカウントマネージャー",
-    },
-    from: 2016,
-    to: 2019,
-    points: {
-      en: [
-        "Container shipping from China to Ukraine, from first cold call to delivery and invoicing.",
-      ],
-      uk: [
-        "Контейнерні перевезення з Китаю в Україну: від першого холодного дзвінка до доставки й виставлення рахунків.",
-      ],
-      ja: [
-        "中国からウクライナへのコンテナ輸送。最初のコールドコールから納品、請求まで。",
-      ],
-    },
-    stack: [],
   },
 ]
 
@@ -162,9 +133,9 @@ export const SKILLS: { key: string; value: Localized }[] = [
   {
     key: "languages",
     value: {
-      en: "Ukrainian, English, Japanese [level]",
-      uk: "українська, англійська, японська [рівень]",
-      ja: "ウクライナ語、英語、日本語 [レベル]",
+      en: "Ukrainian (native), English (C1), Japanese (JLPT N4 level)",
+      uk: "українська (рідна), англійська (C1), японська (рівень JLPT N4)",
+      ja: "ウクライナ語(母語)、英語(C1)、日本語(JLPT N4 程度)",
     },
   },
 ]

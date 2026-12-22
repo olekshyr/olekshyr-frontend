@@ -16,10 +16,11 @@ Package manager is pnpm.
 - `pnpm dev:mock` — starts the MSW-backed mock API on :8081 (`MOCK_API_PORT`) and runs `next dev` against it, with MyAnimeList mocked too. Use this when no backend is running.
 - `pnpm build:mock` — `next build` against the mock API (the build prerenders blog pages, so it needs an API).
 - `pnpm mock:api` — mock API alone.
+- `pnpm test` — Vitest, once; `pnpm test:watch` while working; one file: `pnpm test lib/i18n.test.ts`.
 - `pnpm lint` — ESLint (flat config, `eslint-config-next`).
-- Type check: `pnpm exec tsc --noEmit`.
+- Type check: `pnpm exec next typegen && pnpm exec tsc --noEmit` (route types are generated). CI (`.github/workflows/ci.yml`) runs install, lint, type check, tests and `pnpm build:mock` on every push and pull request.
 
-There is no test suite.
+**Tests** sit next to the file they cover. `*.test.ts` is logic and runs in Node; `*.test.tsx` renders components with React Testing Library in happy-dom. API client tests run against `mocks/handlers.mjs` through `msw/node`. Async server components cannot be rendered in Vitest: keep logic out of them and test that. Test behaviour (URLs, links, filters, states), not styling.
 
 ## Architecture
 
@@ -29,14 +30,17 @@ There is no test suite.
 - `lib/api.ts` — server-only client for the separate Spring API ([olekshyr-dev-api](https://github.com/olekshyr/olekshyr-dev-api)). Sends the key header and `Accept-Language`; functions use `"use cache"` + `cacheLife("minutes")` + `cacheTag(POSTS_TAG)`. Post bodies come back as sanitized HTML; `lib/post-body.ts` adds h2 ids/outline.
 - `lib/mal.ts` — server-only MyAnimeList v2 client for `/life/anime` (`MAL_CLIENT_ID`, `MAL_USERNAME`, overridable `MAL_API_URL`), cache tag `ANIME_TAG`.
 - `lib/projects.ts`, `lib/resume.ts`, `lib/profile.ts` — static content, no API. `null`/empty values render as bracketed placeholders.
-- `app/api/contact/route.ts` — the contact form posts here; it validates and forwards to the API's `/api/v1/contact` server-side.
 
 **API contracts not yet implemented by the backend** are specified in `docs/api-requirements-*.md`, and `mocks/handlers.mjs` implements them exactly. Change the doc first, then the mock, then the client. Fields added by those docs are optional in `lib/api.ts` types, and missing endpoints degrade gracefully (e.g. `getTags` returns `[]` on 404).
 
 **Blog list URLs.** `lib/blog-view.ts` defines one canonical URL per view: `/blog[/tag/{tag}][/sort/oldest][/page/{n}]`. Defaults are never written; `parseBlogView` returns `null` (→ 404) for non-canonical forms. Build links with `blogViewPath`.
 
-**Rendering pattern for URL-dependent pages.** Routes whose validity depends on the URL (`blog/[...view]`, `blog/[slug]`, `projects/[slug]`, the catch-all) set `export const instant = false` and `ensureStatic = "navigation"` so they render in one piece and can return a real 404 instead of a streamed 200 shell. Cache Components requires `generateStaticParams` to return at least one entry, hence placeholder entries.
+**Anime list URLs.** `lib/anime-view.ts` does the same for `/life/anime[/kind/{kind}][/status/{status}][/sort/{sort}][/page/{n}]`, 48 per page, and also filters and sorts (`selectAnime`), because MyAnimeList is loaded whole. On both lists, filtered and sorted views are blocked in `app/robots.ts`, `noindex`, and linked with `nofollow`; a view without entries is a 404, so never link to one.
 
-**UI.** The site is styled as a code editor: `components/site/shell.tsx` (top bar, file explorer, status bar with breadcrumbs), with pages mapped to fake files via `components/site/site-files.ts` (explorer list) and `lib/site-paths.ts` (`fileOf`, plus `closestPath` for 404 suggestions). `components/ui/` are shadcn (new-york, Radix) primitives; `components/site/` are site components.
+**Rendering pattern for URL-dependent pages.** Routes whose validity depends on the URL (`blog/[...view]`, `life/anime/[...view]`, `blog/[slug]`, `projects/[slug]`, the catch-all) set `export const instant = false` and `ensureStatic = "navigation"` so they render in one piece and can return a real 404 instead of a streamed 200 shell. Cache Components requires `generateStaticParams` to return at least one entry, hence placeholder entries.
+
+**UI.** The site is styled as a code editor: `components/site/shell.tsx` (top bar, file explorer, status bar with breadcrumbs), with pages mapped to fake files via `components/site/site-files.ts` (explorer list) and `lib/site-paths.ts` (`fileOf`, plus `closestPath` for 404 suggestions). `components/ui/` are shadcn (new-york, Radix) primitives; `components/site/` are shared site components.
+
+**Component files.** A component used by one page lives in `_components/` next to that page (`app/[lang]/blog/_components/`); `components/site/` is only for components shared by several pages, so move a component there when a second page needs it. The home page is in the `(home)` route group to have its own `_components/`; `app/[lang]/_components/` belongs to the root layout and the 404 page. One component per file; do not declare several in one. Constants a component relies on go in a `*.constants.ts` file next to it (`anime-card.tsx` -> `anime-card.constants.ts`), even a single one. Exceptions: exports Next.js reads from a route file (`metadata`, `instant`, `ensureStatic`, ...) stay there, and shadcn files in `components/ui/` keep their generated layout. Older files may not comply yet: bring a file in line when you change it, not in one sweep.
 
 **Styling.** Tailwind 4 configured in CSS only (`app/globals.css`, no tailwind config file; loaded via the `@tailwindcss/turbopack` loader in `next.config.ts`). Design tokens are `--ol-*` variables exposed as Tailwind colors (`accent`, `line`, `raised`, `syntax-*`, etc.) — use those rather than raw colors; shadcn's `secondary`/`muted` colors are intentionally not exposed. Theme (`system`/`dark`/`light`) is set as `data-theme` on `<html>` by an inline head script (`lib/theme.ts`) before paint; dark is the default.

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# a newer push to the same branch makes the older run pointless
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm from package.json's packageManager, Node 24, then
+      # `pnpm install --frozen-lockfile`
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@24
+          cache: true
+          require-lockfile: true
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        # route types (PageProps, LayoutProps) are generated, not committed
+        run: pnpm exec next typegen && pnpm exec tsc --noEmit
+
+      - name: Test
+        run: pnpm test
+
+      # the build prerenders pages from the API, so it runs against the mock
+      - name: Build
+        run: pnpm build:mock

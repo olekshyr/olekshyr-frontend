@@ -1,4 +1,5 @@
 import { HTML_LANG, SITE_URL, localePath, type Locale } from "@/lib/i18n"
+import { PROFILE } from "@/lib/profile"
 
 /** A schema.org JSON-LD block. `<` is escaped so content cannot close the script. */
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
@@ -18,8 +19,9 @@ export const absoluteUrl = (lang: Locale, path: string) =>
 
 export const AUTHOR = {
   "@type": "Person",
-  name: "Oleksandr",
+  name: [PROFILE.name, PROFILE.surname].filter(Boolean).join(" "),
   url: SITE_URL,
+  sameAs: [PROFILE.github, PROFILE.linkedin].filter(Boolean),
 }
 
 type PostLike = {

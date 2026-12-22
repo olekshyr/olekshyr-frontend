@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import {
-  BlogListPage,
-  blogListMetadata,
-} from "@/components/site/blog-list-page"
 import { listPosts } from "@/lib/api"
 import { parseBlogView } from "@/lib/blog-view"
 import { hasLocale } from "@/lib/i18n"
+
+import {
+  BlogListPage,
+  blogListMetadata,
+} from "../_components/blog-list-page"
 
 type Props = PageProps<"/[lang]/blog/[...view]">
 
