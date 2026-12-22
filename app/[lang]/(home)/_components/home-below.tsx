@@ -4,8 +4,10 @@ import type { Locale } from "@/lib/i18n"
 import { PROFILE, displayUrl } from "@/lib/profile"
 import { PROJECTS } from "@/lib/projects"
 
-import { LINK, POSTS } from "./home-below.constants"
-import { HomeSection, sectionLines, type HomeRow } from "./home-section"
+import { LINK } from "./home-below.constants"
+import { homeLines } from "./home-lines"
+import { HomeSection, type HomeRow } from "./home-section"
+import { LATEST_POSTS } from "./latest-posts"
 
 /** The first three projects. */
 const featuredProjects = (lang: Locale): HomeRow[] =>
@@ -18,34 +20,41 @@ const featuredProjects = (lang: Locale): HomeRow[] =>
   }))
 
 /** Everything after line 10, `// below the fold`, numbered without gaps. */
-export function HomeBelow({ lang }: { lang: Locale }) {
+export function HomeBelow({
+  lang,
+  posts,
+}: {
+  lang: Locale
+  /** the latest posts; none leaves the section out */
+  posts: HomeRow[]
+}) {
   const projects = featuredProjects(lang)
-  const postsNo = 11
-  const projectsNo = postsNo + sectionLines(POSTS)
-  const footerNo = projectsNo + sectionLines(projects)
+  const lines = homeLines(posts, projects)
 
   return (
     <>
-      <HomeSection
+      {lines.posts !== null && (
+        <HomeSection
         lang={lang}
-        no={postsNo}
+        no={lines.posts}
         tag="LatestPosts"
         props={
           <>
             {" "}
             <Tok n>limit</Tok>={"{"}
-            <Tok n>3</Tok>
+            <Tok n>{LATEST_POSTS}</Tok>
             {"}"}
           </>
         }
         heading="Latest writing"
-        rows={POSTS}
+        rows={posts}
         moreHref="/blog"
         moreLabel="all posts"
       />
+      )}
       <HomeSection
         lang={lang}
-        no={projectsNo}
+        no={lines.projects}
         tag="FeaturedProjects"
         props={
           <>
@@ -62,7 +71,7 @@ export function HomeBelow({ lang }: { lang: Locale }) {
       />
       <footer className="mt-16 flex flex-col gap-1.5 border-t border-frame pt-6 text-code leading-[1.9]">
         <div className="flex gap-5 px-2">
-          <LineNo n={footerNo} />
+          <LineNo n={lines.footer} />
           <span>
             <Tok c>&lt;</Tok>
             <Tok t>Footer</Tok>
@@ -70,7 +79,7 @@ export function HomeBelow({ lang }: { lang: Locale }) {
           </span>
         </div>
         <div className="flex gap-5 px-2">
-          <LineNo n={footerNo + 1} />
+          <LineNo n={lines.footer + 1} />
           <span className="text-secondary">
             email{" "}
             {PROFILE.email ? (
@@ -91,7 +100,7 @@ export function HomeBelow({ lang }: { lang: Locale }) {
           </span>
         </div>
         <div className="flex gap-5 px-2">
-          <LineNo n={footerNo + 2} />
+          <LineNo n={lines.footer + 2} />
           <Tok c>{"// built with Spring and Next.js, source on GitHub"}</Tok>
         </div>
       </footer>
