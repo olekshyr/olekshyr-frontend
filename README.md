@@ -51,6 +51,12 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm test` | unit and component tests (Vitest, happy-dom) |
 | `pnpm test:watch` | the same, re-run on change |
 
+Type check: `pnpm exec next typegen && pnpm exec tsc --noEmit` (route types are generated, not committed).
+
+## CI
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request: frozen install, lint, type check, tests and `pnpm build:mock`. It needs no secrets, since the build uses the mock API.
+
 ## Project layout
 
 - `app/[lang]/` — every page, one per locale. `proxy.ts` serves English without a URL prefix (`/blog`) and the other locales prefixed (`/uk/blog`, `/ja/blog`).

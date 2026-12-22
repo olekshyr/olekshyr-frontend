@@ -18,7 +18,7 @@ Package manager is pnpm.
 - `pnpm mock:api` — mock API alone.
 - `pnpm test` — Vitest, once; `pnpm test:watch` while working; one file: `pnpm test lib/i18n.test.ts`.
 - `pnpm lint` — ESLint (flat config, `eslint-config-next`).
-- Type check: `pnpm exec tsc --noEmit`.
+- Type check: `pnpm exec next typegen && pnpm exec tsc --noEmit` (route types are generated). CI (`.github/workflows/ci.yml`) runs install, lint, type check, tests and `pnpm build:mock` on every push and pull request.
 
 **Tests** sit next to the file they cover. `*.test.ts` is logic and runs in Node; `*.test.tsx` renders components with React Testing Library in happy-dom. API client tests run against `mocks/handlers.mjs` through `msw/node`. Async server components cannot be rendered in Vitest: keep logic out of them and test that. Test behaviour (URLs, links, filters, states), not styling.
 
