@@ -7,6 +7,7 @@ import type { StartEntry } from "@/lib/start-search"
 import { cn } from "@/lib/utils"
 
 import { useTabs } from "../open-tabs-store"
+import { startsQuit } from "./quit-command"
 import { StartField } from "./start-field"
 import { StartOption } from "./start-option"
 import { suggest } from "./start-suggestions"
@@ -22,6 +23,7 @@ export type StartLabels = Pick<
   | "postsFailed"
   | "menuHint"
   | "menuHintTyped"
+  | "quitSite"
 >
 
 /**
@@ -55,8 +57,9 @@ export function StartView({
   className?: string
 }) {
   const tabs = useTabs()
+  const quitting = startsQuit(query)
   const search = useStartSearch({
-    suggestions: suggest(query, pages, posts, tabs),
+    suggestions: quitting ? [] : suggest(query, pages, posts, tabs),
     query,
     onQuery,
     onOpen,
@@ -87,7 +90,7 @@ export function StartView({
         ))}
       </div>
       <div role="status" className="flex-none pl-[2ch] text-secondary">
-        {typed && suggestions.length === 0 && (
+        {typed && !quitting && suggestions.length === 0 && (
           <p className="m-0 break-words">
             {labels.nothingMatches.replace("{query}", query.trim())}
           </p>

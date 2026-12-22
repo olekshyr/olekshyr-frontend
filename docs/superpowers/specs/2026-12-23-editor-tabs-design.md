@@ -99,6 +99,11 @@ anything. Hover selects, but only when the pointer really moves. The view over
 a page also closes with a cross and a click on the background, returns focus to
 where it was, and keeps the page behind it out of reach.
 
+**Easter egg:** `:q` and the other ways out of vim (`:q!`, `:wq`, `:x`, ...) ask
+in the browser's own dialog, then close the browser tab. Browsers refuse that
+for most tabs a visitor opened; there the site gives way to a blank page, and
+Back returns to it.
+
 **Ways in:** Ctrl+P or Ctrl+K, a click on the path in the top bar, which gets
 a small search icon, the `+` after the last tab, and a "search" button beside
 "menu" on phones.
@@ -131,6 +136,7 @@ the strip shows them with none active.
 | Reopen {name} | Знову відкрити: {name} | {name} をもう一度開く |
 | Read the latest post: {title} | Останній допис: {title} | 最新の記事：{title} |
 | Nothing here matches {query} | Нічого не знайдено за запитом {query} | 「{query}」に一致するものはありません |
+| This site will now close. | Сайт зараз закриється. | サイトを閉じます。 |
 | Posts could not be loaded. | Не вдалося завантажити дописи. | 記事を読み込めませんでした。 |
 | search | пошук | 検索 |
 | Close {name} | Закрити {name} | {name} を閉じる |

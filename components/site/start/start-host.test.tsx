@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { beforeEach, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { NO_TABS, openFileOf, openTab } from "@/lib/editor-tabs"
 import type { StartEntry } from "@/lib/start-search"
@@ -161,4 +161,45 @@ it("leaves Ctrl+P to printing on the resume, but not Ctrl+K", () => {
   expect(screen.queryByRole("dialog")).toBeNull()
   expect(press("k", { ctrlKey: true })).toBe(false)
   expect(screen.getByRole("dialog")).toBeInTheDocument()
+})
+
+describe("the way out of vim", () => {
+  const close = vi.fn()
+  const assign = vi.fn()
+  const ask = vi.fn()
+
+  beforeEach(() => {
+    close.mockReset()
+    assign.mockReset()
+    ask.mockReset().mockReturnValue(true)
+    vi.stubGlobal("confirm", ask)
+    vi.spyOn(window, "close").mockImplementation(close)
+    vi.spyOn(location, "assign").mockImplementation(assign)
+  })
+
+  it("asks, then closes the browser tab", async () => {
+    await userEvent.type(await open(), ":q")
+    expect(screen.queryByRole("option")).toBeNull()
+    expect(screen.getByRole("status")).toBeEmptyDOMElement()
+
+    await userEvent.keyboard("{Enter}")
+    expect(ask).toHaveBeenCalledExactlyOnceWith("This site will now close.")
+    expect(close).toHaveBeenCalledOnce()
+    expect(router.push).not.toHaveBeenCalled()
+  })
+
+  it("leaves the site when the browser keeps the tab open", async () => {
+    await userEvent.type(await open(), ":wq{Enter}")
+    expect(assign).toHaveBeenCalledExactlyOnceWith("about:blank")
+  })
+
+  it("stays, with an empty field, when the answer is no", async () => {
+    ask.mockReturnValue(false)
+    const field = await open()
+    await userEvent.type(field, ":q!{Enter}")
+    expect(ask).toHaveBeenCalledOnce()
+    expect(close).not.toHaveBeenCalled()
+    expect(assign).not.toHaveBeenCalled()
+    expect(field).toHaveValue("")
+  })
 })

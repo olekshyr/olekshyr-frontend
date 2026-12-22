@@ -15,5 +15,6 @@ export function startLabels(lang: Locale): StartLabels {
     postsFailed: t.postsFailed,
     menuHint: t.menuHint,
     menuHintTyped: t.menuHintTyped,
+    quitSite: t.quitSite,
   }
 }

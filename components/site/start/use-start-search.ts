@@ -9,6 +9,7 @@ import {
 
 import { completionOf } from "@/lib/start-search"
 
+import { isQuit, quitSite } from "./quit-command"
 import type { StartSuggestion } from "./start-suggestions"
 
 export type StartSearch = ReturnType<typeof useStartSearch>
@@ -26,7 +27,7 @@ export function useStartSearch({
   onQuery: (query: string) => void
   /** gets a locale-less URL */
   onOpen: (path: string) => void
-  labels: { whereTo: string; suggestions: string }
+  labels: { whereTo: string; suggestions: string; quitSite: string }
 }) {
   const id = useId()
   const optionId = (i: number) => `${id}-${i}`
@@ -62,7 +63,10 @@ export function useStartSearch({
     if (event.key === "ArrowDown" && count > 0) move((selected + 1) % count)
     else if (event.key === "ArrowUp" && count > 0)
       move(selected <= 0 ? count - 1 : selected - 1)
-    else if (event.key === "Enter") open()
+    else if (event.key === "Enter" && isQuit(query)) {
+      change("")
+      quitSite(labels.quitSite)
+    } else if (event.key === "Enter") open()
     else if (event.key === "Tab" && !event.shiftKey && completion && chosen)
       change(chosen.entry.label)
     else if (event.key === "Escape" && query) change("")
