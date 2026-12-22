@@ -8,34 +8,30 @@ import {
 } from "./start-search"
 
 const ENTRIES: StartEntry[] = [
-  { path: "/", file: "home.tsx", label: "Home", icon: "home" },
-  { path: "/blog", file: "blog/index.tsx", label: "Blog", icon: "blog" },
-  { path: "/about", file: "about.md", label: "Про мене", icon: "about" },
+  { path: "/", file: "home.tsx", label: "Home" },
+  { path: "/blog", file: "blog/index.tsx", label: "Blog" },
+  { path: "/about", file: "about.md", label: "Про мене" },
   {
     path: "/projects/jp-dict",
     file: "projects/jp-dict.md",
     label: "jp-dict",
-    icon: "project",
   },
   {
     path: "/blog/real-database",
     file: "blog/real-database.md",
     label: "Testing against a real database",
-    icon: "post",
     tags: ["Java"],
   },
   {
     path: "/blog/records",
     file: "blog/records.md",
     label: "Records in practice",
-    icon: "post",
     tags: ["Java", "Site"],
   },
   {
     path: "/blog/kanji",
     file: "blog/kanji.md",
     label: "間隔反復で漢字を読む",
-    icon: "post",
     tags: ["日本語"],
   },
 ]

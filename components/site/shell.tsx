@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils"
 import { ExplorerItem, type ExplorerItemProps } from "./explorer-item"
 import { FilesMenu } from "./files-menu"
 import { MENU_BUTTON } from "./files-menu.constants"
+import { SearchIcon } from "./search-icon"
 import { StartButton } from "./start/start-button"
-import { StartIcon } from "./start/start-icon"
 import { ThemeSwitch } from "./theme-switch"
 
 export type ShellStatus = {
@@ -96,7 +96,7 @@ export function Shell({
             error ? "text-syntax-number" : "hover:text-foreground"
           )}
         >
-          <StartIcon name="search" className="size-3.75" />
+          <SearchIcon className="size-3.75 flex-none" />
           <span className="min-w-0 truncate">{error ?? path}</span>
         </StartButton>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

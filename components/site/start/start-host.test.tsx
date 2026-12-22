@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { beforeEach, expect, it, vi } from "vitest"
 
 import { NO_TABS, openFileOf, openTab } from "@/lib/editor-tabs"
 import type { StartEntry } from "@/lib/start-search"
@@ -10,7 +10,6 @@ import { StartButton } from "./start-button"
 import { siteEntries } from "./start-entries"
 import { StartHost } from "./start-host"
 import { startLabels } from "./start-labels"
-import { getLook, setLook } from "./start-look-store"
 import { resetPosts } from "./start-posts-store"
 import { setStartOpen } from "./start-store"
 
@@ -22,8 +21,6 @@ const POSTS: StartEntry[] = [
     path: "/blog/records",
     file: "blog/records.md",
     label: "Records in practice",
-    icon: "post",
-    date: "2026-10-28",
     tags: ["Java"],
   },
 ]
@@ -33,7 +30,6 @@ beforeEach(() => {
   resetTabs()
   resetPosts()
   setStartOpen(false)
-  setLook("glass")
   router.push.mockClear()
   api.mockReset().mockImplementation(async () => Response.json(POSTS))
   vi.stubGlobal("fetch", api)
@@ -78,19 +74,23 @@ it("goes to the best match on Enter", async () => {
   await userEvent.type(field, "records")
   await waitFor(() => expect(options()[0]).toHaveTextContent("Records"))
   expect(options()[0]).toHaveAttribute("aria-selected", "true")
-  expect(screen.getByText("/uk/blog/records")).toBeInTheDocument()
+  expect(options()[0]).toHaveTextContent("~/blog/records.md")
 
   await userEvent.keyboard("{Enter}")
   expect(router.push).toHaveBeenCalledExactlyOnceWith("/uk/blog/records")
   expect(screen.queryByRole("dialog")).toBeNull()
 })
 
-it("goes nowhere on Enter until something is chosen", async () => {
+it("points at the first line, which Enter opens", async () => {
   await open()
-  await userEvent.keyboard("{Enter}")
+  expect(options()[0]).toHaveAttribute("aria-selected", "true")
+  await userEvent.keyboard("{ArrowDown}{Enter}")
+  expect(router.push).toHaveBeenCalledExactlyOnceWith("/uk/projects")
+})
+
+it("goes nowhere on Enter when nothing matches", async () => {
+  await userEvent.type(await open(), "zzz{Enter}")
   expect(router.push).not.toHaveBeenCalled()
-  await userEvent.keyboard("{ArrowDown}{ArrowUp}")
-  expect(options().at(-1)).toHaveAttribute("aria-selected", "true")
 })
 
 it("completes a name with Tab", async () => {
@@ -155,73 +155,10 @@ it("leaves AltGr, which types letters, alone", () => {
   expect(router.push).not.toHaveBeenCalled()
 })
 
-it("switches the design, keeping the text and the field in use", async () => {
-  await userEvent.type(await open(), "records")
-  expect(screen.getByRole("button", { name: "glass" })).toBePressed()
-
-  await userEvent.click(screen.getByRole("button", { name: "rounded" }))
-  expect(screen.getByRole("button", { name: "rounded" })).toBePressed()
-  expect(screen.getByRole("combobox")).toHaveValue("records")
-  expect(screen.getByRole("combobox")).toHaveFocus()
-  expect(localStorage.getItem("start-look")).toBe("path")
-})
-
-describe("in the path design", () => {
-  beforeEach(() => act(() => setLook("path")))
-
-  it("shows the address of each file and opens it", async () => {
-    await userEvent.type(await open(), "records")
-    await waitFor(() =>
-      expect(options()[0]).toHaveTextContent("Records in practice~/blog/records.md")
-    )
-    await userEvent.keyboard("{Enter}")
-    expect(router.push).toHaveBeenCalledExactlyOnceWith("/uk/blog/records")
-  })
-
-  it("offers to start over when nothing matches", async () => {
-    const field = await open()
-    await userEvent.type(field, "zzz")
-    await userEvent.click(
-      screen.getByRole("button", { name: "Clear and start over" })
-    )
-    expect(field).toHaveValue("")
-    expect(field).toHaveFocus()
-    expect(options()).toHaveLength(4)
-  })
-
-  it("leaves Ctrl+P to printing on the resume, but not Ctrl+K", () => {
-    setTabs(openTab(NO_TABS, { file: "resume.md", path: "/resume" }))
-    expect(press("p", { ctrlKey: true })).toBe(true)
-    expect(screen.queryByRole("dialog")).toBeNull()
-    expect(press("k", { ctrlKey: true })).toBe(false)
-    expect(screen.getByRole("dialog")).toBeInTheDocument()
-    expect(getLook()).toBe("path")
-  })
-})
-
-describe("in the terminal design", () => {
-  beforeEach(() => act(() => setLook("terminal")))
-
-  it("points at the first line, which Enter opens", async () => {
-    await open()
-    expect(options()[0]).toHaveAttribute("aria-selected", "true")
-    await userEvent.keyboard("{ArrowDown}{Enter}")
-    expect(router.push).toHaveBeenCalledExactlyOnceWith("/uk/projects")
-  })
-
-  it("completes a name with Tab", async () => {
-    const field = await open()
-    await userEvent.type(field, "jp")
-    await userEvent.keyboard("{Tab}")
-    expect(field).toHaveValue("jp-dict")
-  })
-
-  it("says what it did not find", async () => {
-    await userEvent.type(await open(), "zzz")
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Nothing here matches zzz"
-    )
-    await userEvent.keyboard("{Enter}")
-    expect(router.push).not.toHaveBeenCalled()
-  })
+it("leaves Ctrl+P to printing on the resume, but not Ctrl+K", () => {
+  setTabs(openTab(NO_TABS, { file: "resume.md", path: "/resume" }))
+  expect(press("p", { ctrlKey: true })).toBe(true)
+  expect(screen.queryByRole("dialog")).toBeNull()
+  expect(press("k", { ctrlKey: true })).toBe(false)
+  expect(screen.getByRole("dialog")).toBeInTheDocument()
 })

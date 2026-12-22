@@ -151,7 +151,7 @@ export function OpenTabs({
         <StartButton
           lang={lang}
           label={labels.searchTitle}
-          className="hidden w-12 flex-none cursor-pointer place-items-center font-mono text-[18px] text-secondary outline-offset-[-4px] hover:bg-hover hover:text-accent plain:grid"
+          className="grid w-12 flex-none cursor-pointer place-items-center font-mono text-[18px] text-secondary outline-offset-[-4px] hover:bg-hover hover:text-accent"
         >
           +
         </StartButton>

@@ -11,7 +11,6 @@ import type { StartEntry } from "@/lib/start-search"
 import { CrossIcon } from "../cross-icon"
 import { getTabs, setTabs } from "../open-tabs-store"
 import { hotkeyOf, letterOf } from "./hotkeys"
-import { getLook, syncLook } from "./start-look-store"
 import { loadPosts, usePosts } from "./start-posts-store"
 import {
   isStartOpen,
@@ -48,11 +47,10 @@ export function StartHost({
 
       const hotkey = hotkeyOf(event)
       if (!hotkey) return
-      // but for `glass`, Ctrl+P is left to the one page people print
+      // Ctrl+P is left to the one page people print
       if (
         hotkey === "start" &&
         letterOf(event) === "p" &&
-        getLook() !== "glass" &&
         getTabs().active === "resume.md"
       )
         return
@@ -82,8 +80,6 @@ export function StartHost({
     addEventListener("keydown", onKeyDown)
     return () => removeEventListener("keydown", onKeyDown)
   }, [lang, router])
-
-  useEffect(syncLook, [])
 
   const aboveKeyboard = useAboveKeyboard()
 
@@ -116,11 +112,10 @@ export function StartHost({
           onEscapeKeyDown={(event) => {
             if (event.isComposing || query) event.preventDefault()
           }}
-          className="start-over fixed inset-0 z-50 flex bg-background outline-none path:bg-background/95 path:backdrop-blur-xl terminal:animate-none"
+          className="fixed inset-0 z-50 flex bg-background outline-none"
         >
           <Dialog.Title className="sr-only">{labels.title}</Dialog.Title>
           <StartView
-            lang={lang}
             pages={pages}
             posts={posts.entries}
             postsFailed={posts.failed}
@@ -136,7 +131,7 @@ export function StartHost({
           />
           <Dialog.Close
             aria-label={labels.close}
-            className="absolute top-4.5 right-6 grid size-11 cursor-pointer place-items-center rounded-[13px] text-muted hover:bg-pick hover:text-foreground max-sm:top-3 max-sm:right-3 terminal:top-5 terminal:rounded-none max-sm:terminal:right-4 path:rounded-full path:border path:border-frame path:text-secondary path:hover:border-accent path:hover:bg-transparent path:hover:text-accent"
+            className="absolute top-5 right-6 grid size-11 cursor-pointer place-items-center text-muted hover:bg-pick hover:text-foreground max-sm:right-4"
           >
             <CrossIcon className="size-3.5" />
           </Dialog.Close>

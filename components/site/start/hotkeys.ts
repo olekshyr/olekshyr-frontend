@@ -1,5 +1,3 @@
-import { useSyncExternalStore } from "react"
-
 /** Letters pressed with Alt. Ctrl+P and Ctrl+K (Cmd on a Mac) open the start view. */
 export const ALT_KEYS = {
   close: "w",
@@ -9,11 +7,6 @@ export const ALT_KEYS = {
 } as const
 
 const isMac = () => /mac|iphone|ipad/i.test(navigator.userAgent)
-
-const never = () => () => {}
-
-/** False on the server and while hydrating. */
-export const useIsMac = () => useSyncExternalStore(never, isMac, () => false)
 
 /**
  * The Latin letter of a pressed key. A Cyrillic layout and Alt on a Mac type

@@ -11,19 +11,14 @@ import { completionOf } from "@/lib/start-search"
 
 import type { StartSuggestion } from "./start-suggestions"
 
-/** Nothing is chosen until the visitor types or uses the arrows. */
-const NONE = -1
-
 export type StartSearch = ReturnType<typeof useStartSearch>
 
-/** How the start view behaves, whichever design draws it. */
+/** How the start view behaves; `StartView` draws it. */
 export function useStartSearch({
   suggestions,
   query,
   onQuery,
   onOpen,
-  completes,
-  preselects,
   labels,
 }: {
   suggestions: StartSuggestion[]
@@ -31,27 +26,22 @@ export function useStartSearch({
   onQuery: (query: string) => void
   /** gets a locale-less URL */
   onOpen: (path: string) => void
-  /** whether the design shows the rest of the name, which Tab accepts */
-  completes: boolean
-  /** whether the first row is chosen before anything is typed */
-  preselects: boolean
   labels: { whereTo: string; suggestions: string }
 }) {
   const id = useId()
   const optionId = (i: number) => `${id}-${i}`
-  const [picked, setSelected] = useState(NONE)
+  const [selected, setSelected] = useState(0)
   const [composing, setComposing] = useState(false)
 
-  const selected = picked === NONE && preselects ? 0 : picked
   const typed = query.trim() !== ""
   const chosen = suggestions[selected]
-  const completion =
-    completes && !composing ? completionOf(query, chosen?.entry.label) : ""
+  // the rest of the name, which Tab accepts
+  const completion = composing ? "" : completionOf(query, chosen?.entry.label)
 
   const change = (next: string) => {
     onQuery(next)
     // the best match, ready for Enter
-    setSelected(next.trim() ? 0 : NONE)
+    setSelected(0)
   }
 
   const move = (to: number) => {
@@ -84,7 +74,7 @@ export function useStartSearch({
     type: "text",
     role: "combobox",
     "aria-label": labels.whereTo,
-    "aria-autocomplete": completes ? "both" : "list",
+    "aria-autocomplete": "both",
     "aria-expanded": suggestions.length > 0,
     "aria-controls": `${id}-list`,
     "aria-activedescendant": chosen && optionId(selected),
@@ -106,7 +96,7 @@ export function useStartSearch({
     role: "listbox",
     "aria-label": labels.suggestions,
     onPointerLeave: () => {
-      if (!typed) setSelected(NONE)
+      if (!typed) setSelected(0)
     },
   }
 

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 import type { StartSearch } from "./use-start-search"
 
 /** A command line: `>`, the text, a block cursor and room for a close button. */
-export function TerminalField({
+export function StartField({
   search: { query, completion, inputProps },
   inputRef,
 }: {

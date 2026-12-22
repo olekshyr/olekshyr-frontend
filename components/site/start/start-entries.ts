@@ -3,35 +3,32 @@ import { getDictionary } from "@/lib/dictionary"
 import { openFileOf } from "@/lib/editor-tabs"
 import type { Locale } from "@/lib/i18n"
 import { PROJECTS } from "@/lib/projects"
-import type { StartEntry, StartIconName } from "@/lib/start-search"
+import type { StartEntry } from "@/lib/start-search"
 
-const entry = (
-  path: string,
-  label: string,
-  icon: StartIconName
-): StartEntry => ({ path, file: openFileOf(path), label, icon })
+const entry = (path: string, label: string): StartEntry => ({
+  path,
+  file: openFileOf(path),
+  label,
+})
 
 /** The pages and projects the start view offers, named in the locale. */
 export function siteEntries(lang: Locale): StartEntry[] {
   const t = getDictionary(lang)
   return [
-    entry("/", t.home, "home"),
-    entry("/blog", t.blog, "blog"),
-    entry("/projects", t.projects, "projects"),
-    entry("/about", t.about, "about"),
-    entry("/resume", t.resume, "resume"),
-    entry("/life/anime", t.anime, "anime"),
-    entry("/contact", t.contact, "contact"),
-    ...PROJECTS.map(({ slug }) =>
-      entry(`/projects/${slug}`, slug, "project")
-    ),
+    entry("/", t.home),
+    entry("/blog", t.blog),
+    entry("/projects", t.projects),
+    entry("/about", t.about),
+    entry("/resume", t.resume),
+    entry("/life/anime", t.anime),
+    entry("/contact", t.contact),
+    ...PROJECTS.map(({ slug }) => entry(`/projects/${slug}`, slug)),
   ]
 }
 
 /** Posts, in the order given: the newest first. */
 export const postEntries = (posts: PostSummary[]): StartEntry[] =>
   posts.map((post) => ({
-    ...entry(`/blog/${post.slug}`, post.title, "post"),
-    date: post.publishedAt.slice(0, 10),
+    ...entry(`/blog/${post.slug}`, post.title),
     tags: post.tags.map((tag) => tag.name),
   }))

@@ -5,26 +5,13 @@ import { SITE_URL, splitLocale } from "@/lib/i18n"
  * runs in the browser over a short list.
  */
 
-export type StartIconName =
-  | "home"
-  | "blog"
-  | "post"
-  | "projects"
-  | "project"
-  | "about"
-  | "resume"
-  | "anime"
-  | "contact"
-
 export type StartEntry = {
   /** the locale-less URL */
   path: string
   /** `blog/index.tsx` */
   file: string
   label: string
-  icon: StartIconName
-  /** posts only: `2026-10-28` */
-  date?: string
+  /** posts only */
   tags?: string[]
 }
 

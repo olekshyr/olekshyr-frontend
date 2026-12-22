@@ -47,7 +47,6 @@ export function EmptyEditor({
 
   return (
     <StartView
-      lang={lang}
       pages={pages}
       posts={posts ?? later.entries}
       postsFailed={posts === null && later.entries.length === 0}

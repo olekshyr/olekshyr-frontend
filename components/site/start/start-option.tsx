@@ -1,16 +1,12 @@
-"use client"
-
 import type { ComponentProps } from "react"
 
 import { cn } from "@/lib/utils"
 
-import { Hotkey } from "./hotkey"
 import { Marked } from "./marked"
-import { StartIcon } from "./start-icon"
 import type { StartSuggestion } from "./start-suggestions"
 import type { StartLabels } from "./start-view"
 
-/** One suggestion of the `glass` design: an icon, a name and a note. */
+/** One line of the menu: a pointer, a name and its file. */
 export function StartOption({
   suggestion: { entry, kind, marks, tags },
   selected,
@@ -28,40 +24,35 @@ export function StartOption({
         ? labels.readLatest.replace("{title}", entry.label)
         : entry.label
 
-  const note =
-    kind === "reopen" ? (
-      <Hotkey name="reopen" />
-    ) : kind === "latest" ? (
-      <Hotkey name="latest" />
-    ) : kind === "tab" ? (
-      labels.openTabNote
-    ) : kind === "page" && entry.path === "/" ? (
-      <Hotkey name="home" />
-    ) : tags.length > 0 && marks.length === 0 ? (
-      <span className="text-syntax-type">
-        {tags.map((tag) => `#${tag}`).join(" ")}
-      </span>
-    ) : (
-      (entry.date ?? <span className="max-sm:hidden">{entry.file}</span>)
-    )
+  // nothing in the name shows why it was found
+  const byTag = tags.length > 0 && marks.length === 0
 
   return (
     <div
       {...props}
       className={cn(
-        "flex h-12.5 cursor-pointer items-center gap-3.5 rounded-[14px] px-4.5 font-sans text-body leading-[1.3] text-secondary max-sm:h-13.5 max-sm:px-3.5",
-        selected && "bg-pick text-foreground"
+        // to the edges of the window, like the current line of an editor
+        "-mx-6 grid min-h-8.5 cursor-pointer grid-cols-[1ch_minmax(0,60ch)_minmax(26ch,1fr)] items-center gap-x-[1ch] px-6 max-sm:-mx-4 max-sm:px-4 max-sm:grid-cols-[1ch_minmax(0,1fr)] pointer-coarse:min-h-11",
+        selected ? "bg-pick text-foreground" : "text-secondary"
       )}
     >
-      <StartIcon
-        name={kind === "reopen" ? "back" : entry.icon}
-        className={selected ? "text-accent" : "text-muted"}
-      />
-      <span className="min-w-0 truncate">
+      <span aria-hidden="true" className="text-accent">
+        {selected ? ">" : ""}
+      </span>
+      {/* phones have the room to tell two long titles apart */}
+      <span className="truncate max-sm:py-2 max-sm:whitespace-normal">
         <Marked text={name} marks={marks} />
       </span>
-      <span className="ml-auto max-w-[46%] flex-none truncate font-mono text-caption text-muted">
-        {note}
+      <span
+        className={cn(
+          "truncate",
+          byTag ? "max-sm:col-start-2 max-sm:-mt-2 max-sm:pb-2" : "max-sm:hidden",
+          selected ? "text-accent" : "text-muted"
+        )}
+      >
+        {byTag
+          ? tags.map((tag) => `#${tag}`).join(" ")
+          : `~/${entry.file}`}
       </span>
     </div>
   )
