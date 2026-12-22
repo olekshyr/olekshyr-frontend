@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
-import { TabBar } from "./tab-bar"
+import { TabBar, type InactiveTab } from "./tab-bar"
 
 /**
  * The open file: a tab strip over the only scrolling area of the frame, with
@@ -18,7 +18,7 @@ export function EditorPane({
   /** the open file's tab */
   tab: ReactNode
   /** other tabs shown before it, not selected */
-  inactiveTabs?: string[]
+  inactiveTabs?: InactiveTab[]
   aside?: ReactNode
   className?: string
   children: ReactNode
@@ -29,7 +29,7 @@ export function EditorPane({
         <TabBar name={tab} inactive={inactiveTabs} />
         <div
           className={cn(
-            "p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto @xl:p-10",
+            "p-4 max-sm:py-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto @xl:p-10",
             className
           )}
         >

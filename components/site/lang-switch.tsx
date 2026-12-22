@@ -8,6 +8,7 @@ import {
   localePath,
   type Locale,
 } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 /**
  * The language switch. Each chip is a real link to the current page in that
@@ -22,7 +23,7 @@ export function LangSwitch({
   path: string
 }) {
   return (
-    <nav aria-label="Language" className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Language" className="flex flex-wrap items-center gap-2 max-lg:w-full">
       {LOCALES.map((code) => (
         <Link
           key={code}
@@ -30,7 +31,7 @@ export function LangSwitch({
           hrefLang={HTML_LANG[code]}
           aria-current={code === lang ? "true" : undefined}
           data-state={code === lang ? "on" : "off"}
-          className={toggleVariants()}
+          className={cn(toggleVariants(), "max-lg:min-h-12 max-lg:flex-1")}
         >
           {LOCALE_LABEL[code]}
         </Link>

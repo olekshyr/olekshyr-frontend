@@ -28,22 +28,24 @@ export function HomeSection({
   no: number
   tag: string
   props?: ReactNode
-  /** what screen readers hear in place of the tag */
+  /** what screen readers hear in place of the tag; a phone shows both */
   heading: string
   rows: HomeRow[]
   moreHref: string
   moreLabel: string
 }) {
   return (
-    <section className="mt-14 flex flex-col gap-3.5">
-      <h2 className="relative m-0 flex gap-5 px-2 text-code font-normal">
+    <section className="mt-14 flex flex-col gap-3.5 max-sm:mt-10 max-sm:gap-2">
+      <h2 className="relative m-0 flex gap-5 px-2 text-code font-normal max-sm:flex-col max-sm:gap-2 max-sm:px-0">
         <LineNo n={no} />
         {/* absolute: `relative` above keeps it from stretching the page */}
-        <span className="sr-only">{heading}</span>
-        <span aria-hidden="true">
+        <span className="max-sm:order-last max-sm:text-[24px] max-sm:leading-[1.25] max-sm:font-bold sm:sr-only">
+          {heading}
+        </span>
+        <span aria-hidden="true" className="max-sm:text-caption">
           <Tok c>&lt;</Tok>
           <Tok t>{tag}</Tok>
-          {props}
+          <span className="max-sm:hidden">{props}</span>
           <Tok c> /&gt;</Tok>
         </span>
       </h2>
@@ -57,11 +59,11 @@ export function HomeSection({
           />
         ))}
       </div>
-      <div className="flex gap-5 px-2">
+      <div className="flex gap-5 px-2 max-sm:px-0">
         <LineNo n={no + sectionLines(rows) - 1} />
         <Link
           href={localePath(lang, moreHref)}
-          className="text-code text-accent underline underline-offset-5 hover:text-accent-hover"
+          className="text-code text-accent underline underline-offset-5 hover:text-accent-hover max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:text-label"
         >
           {moreLabel}
         </Link>

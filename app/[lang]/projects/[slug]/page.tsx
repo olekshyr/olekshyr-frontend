@@ -216,7 +216,7 @@ export default async function ProjectPage({ params }: Props) {
               </CodeLine>
             </>
           )}
-          <nav className="mt-8 ml-13 flex max-w-175 flex-wrap justify-between gap-4 border-t border-line pt-5 text-label">
+          <nav className="mt-8 ml-13 flex max-sm:ml-0 max-w-175 flex-wrap justify-between gap-4 border-t border-line pt-5 text-label">
             <Link
               href={localePath(lang, `/projects/${previous.slug}`)}
               className={cn("inline-flex min-h-11 items-center", link)}

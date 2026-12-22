@@ -65,13 +65,14 @@ export function ThemeSwitch() {
     <div
       role="group"
       aria-label="Theme"
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap items-center gap-2 max-lg:w-full"
     >
       {THEMES.map((option) => (
         <Toggle
           key={option}
           pressed={option === theme}
           onPressedChange={() => set(option)}
+          className="max-lg:min-h-12 max-lg:flex-1"
         >
           {option}
         </Toggle>
