@@ -7,5 +7,5 @@ it("links to the About page in the page's language", () => {
   render(<AuthorCard lang="uk" />)
   const card = screen.getByRole("link", { name: /Oleksandr/ })
   expect(card).toHaveAttribute("href", "/uk/about")
-  expect(card).toHaveTextContent("Фронтенд-розробник, також фулстек на Java і Spring")
+  expect(card).toHaveTextContent("Frontend інженер, який робить і бекенд.")
 })
